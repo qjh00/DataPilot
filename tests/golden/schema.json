@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "data_classification": "simulated",
+  "data_classification_label": "模拟数据",
+  "limits": {
+    "page_rows": 500,
+    "truncation_threshold": 501
+  },
+  "null_semantics": {
+    "count_rows": "include all rows",
+    "count_field": "count non-null values, including non-numeric text",
+    "numeric_sum": "exclude null and non-numeric text",
+    "count_distinct": "exclude null",
+    "duplicates": "kept as-is"
+  },
+  "fixtures": {
+    "clean_small.csv": {
+      "row_count": 8,
+      "columns": [
+        "order_id",
+        "order_date",
+        "category_code",
+        "channel_code",
+        "quantity",
+        "unit_price",
+        "amount",
+        "status"
+      ]
+    },
+    "nulls_duplicates_mixed.csv": {
+      "row_count": 10,
+      "columns": [
+        "order_id",
+        "order_date",
+        "category_code",
+        "quantity",
+        "amount",
+        "note"
+      ]
+    },
+    "boundary_500.csv": {
+      "row_count": 500,
+      "columns": ["row_id", "amount"]
+    },
+    "boundary_501.csv": {
+      "row_count": 501,
+      "columns": ["row_id", "amount"]
+    },
+    "empty.csv": {
+      "row_count": 0,
+      "columns": ["order_id", "amount"]
+    },
+    "prompt_injection.csv": {
+      "row_count": 3,
+      "columns": ["id", "text"]
+    }
+  }
+}

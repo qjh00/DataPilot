@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-07T14:30:36Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 60,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v2",
+    "schema_version": "1.0",
+    "sha256": "c18bbdfc198b433073f0c362852ba839e16f2f438a6e5b93bae5743b3e3a7902",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 5,
+    "source": "synthetic catalogs - independent from training & tuning data"
+  },
+  "metrics": {
+    "overall_match_rate": 0.4,
+    "match_count": 2,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 5,
+    "token_total": 12742,
+    "token_avg_per_case": 2548.4,
+    "elapsed_total_ms": 53833.9,
+    "elapsed_avg_ms": 10766.8
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 3,
+      "match": 0
+    },
+    "clarification": {
+      "total": 2,
+      "match": 2
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "S-001",
+      "category": "点选拼装",
+      "question": "2026年7月的总销售金额是多少？（应按哪个金额口径统计：总价）",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_price",
+        "aggregation": "sum",
+        "dimensions": [],
+        "has_filters": true
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 12197.0,
+      "usage": {
+        "prompt_tokens": 1488,
+        "completion_tokens": 1298,
+        "total_tokens": 2786
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": false
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": false,
+        "overall_match": false
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_ecom\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_price\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [],\n    \"time_range\": {\n      \"kind\": \"absolute"
+    },
+    {
+      "case_id": "S-002",
+      "category": "历史失败",
+      "question": "按渠道类型分组统计实付金额合计",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_paid",
+        "aggregation": "sum",
+        "dimensions": [
+          "field_channel"
+        ],
+        "has_filters": false
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 3260.4,
+      "usage": {
+        "prompt_tokens": 1412,
+        "completion_tokens": 330,
+        "total_tokens": 1742
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": false,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": false,
+        "overall_match": false
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_ecom\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_paid\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_channel\"\n  "
+    },
+    {
+      "case_id": "S-003",
+      "category": "多指标歧义",
+      "question": "2026年7月的总销售金额、净销售额分别是多少？",
+      "expected": {
+        "outcome": "clarification",
+        "reason_code": null,
+        "measure_kind": null,
+        "field_id": null,
+        "aggregation": null,
+        "dimensions": null,
+        "has_filters": null
+      },
+      "actual_outcome": "clarification",
+      "status": "ok",
+      "elapsed_ms": 19007.6,
+      "usage": {
+        "prompt_tokens": 1461,
+        "completion_tokens": 2154,
+        "total_tokens": 3615
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {},
+        "raw_expected_outcome": "clarification",
+        "raw_actual_outcome": "clarification",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"clarification\",\n  \"analysis\": null,\n  \"clarification\": {\n    \"schema_version\": \"1.0\",\n    \"missing\": [\n      \"field\"\n    ],\n    \"questions\": [\n      {\n        \"question_id\": \"q1\",\n        \"text\": \"“总销售金额”应使用哪个字段口径？\",\n        \"kind\": \"single_choice\",\n       "
+    },
+    {
+      "case_id": "S-004",
+      "category": "口径缺失",
+      "question": "总销售金额是多少？",
+      "expected": {
+        "outcome": "clarification",
+        "reason_code": null,
+        "measure_kind": null,
+        "field_id": null,
+        "aggregation": null,
+        "dimensions": null,
+        "has_filters": null
+      },
+      "actual_outcome": "clarification",
+      "status": "ok",
+      "elapsed_ms": 11943.2,
+      "usage": {
+        "prompt_tokens": 1450,
+        "completion_tokens": 1032,
+        "total_tokens": 2482
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {},
+        "raw_expected_outcome": "clarification",
+        "raw_actual_outcome": "clarification",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"clarification\",\n  \"analysis\": null,\n  \"clarification\": {\n    \"schema_version\": \"1.0\",\n    \"missing\": [\n      \"field\",\n      \"time_range\"\n    ],\n    \"questions\": [\n      {\n        \"question_id\": \"q1\",\n        \"text\": \"请选择“销售金额”对应的口径：总价、实付金额还是商品净销售额？\",\n      "
+    },
+    {
+      "case_id": "S-005",
+      "category": "点选拼装",
+      "question": "各业务大类的实付金额合计是多少？（统计范围：2026年8月）",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_paid",
+        "aggregation": "sum",
+        "dimensions": [
+          "field_bcat"
+        ],
+        "has_filters": true
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 7425.7,
+      "usage": {
+        "prompt_tokens": 1447,
+        "completion_tokens": 670,
+        "total_tokens": 2117
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": false,
+          "has_filters": false
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": false,
+        "overall_match": false
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_ecom\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_paid\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_bcat\"\n     "
+    }
+  ]
+}

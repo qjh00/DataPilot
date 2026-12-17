@@ -1,0 +1,3 @@
+order_id,order_date,amount
+B001,2026/12/01,100
+B002,not-a-date,200

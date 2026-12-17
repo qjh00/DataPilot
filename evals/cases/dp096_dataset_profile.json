@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "profile_id": "dp096-fixed-ecommerce-10000-v1",
+  "description": "DP-096 固定模拟数据指纹、字段类型与数据质量清单；不含 CSV 内容、运行时字段标识、数据集标识或内部存储路径。",
+  "identity_rule": "字段以 ordinal + source_name 对应；运行时内部字段与数据集标识由独立工作区预检发现，不写入本清单。",
+  "source": {
+    "original_name": "source.csv",
+    "size_bytes": 3079707,
+    "sha256": "cef8ab9caf99bd9bf5ec159ad8bfee337c50bafc380d457c3d2d17701d3d6353",
+    "row_count": 10000,
+    "column_count": 44,
+    "data_version": 1,
+    "git_asset": false,
+    "provisioning": "CSV 不纳入 Git；组织者通过带外方式准备同一文件，预检以大小和 SHA-256 阻塞错文件。",
+    "different_demo_asset_warning": "assets/demo/ecommerce_6scenarios_60000/06_电商多渠道综合经营数据_10000条.csv 的大小和 SHA-256 不同，不得套用本清单或旧 16 题答案。"
+  },
+  "fields": [
+    {"ordinal": 0, "source_name": "交易日期", "inferred_type": "date", "effective_type": "date", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 1, "source_name": "订单编号", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 2, "source_name": "业务大类", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 3, "source_name": "商品名称", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 4, "source_name": "门店/区域", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 5, "source_name": "时段", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 6, "source_name": "数量", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 7, "source_name": "单价(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 8, "source_name": "总价(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 9, "source_name": "折扣率", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 10, "source_name": "实付金额(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 11, "source_name": "支付方式", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 12, "source_name": "渠道", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 13, "source_name": "客户类型", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 14, "source_name": "商品品牌", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 15, "source_name": "商品SKU", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 16, "source_name": "订单状态", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 17, "source_name": "物流方式", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 18, "source_name": "售后类型", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 19, "source_name": "售后状态", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 20, "source_name": "退货数量", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 21, "source_name": "换货数量", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 22, "source_name": "商品退款金额(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 23, "source_name": "是否包邮", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 24, "source_name": "买家实付运费(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 25, "source_name": "运费退款金额(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 26, "source_name": "商家实际物流支出(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 27, "source_name": "是否有运费险", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 28, "source_name": "运费险承担方", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 29, "source_name": "商家承担运费险保费(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 30, "source_name": "商品净销售额(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 31, "source_name": "数据场景", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 32, "source_name": "促销活动", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 33, "source_name": "是否退货", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 34, "source_name": "是否换货", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 35, "source_name": "售后原因", "inferred_type": "text", "effective_type": "text", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 36, "source_name": "退款完成日期", "inferred_type": "date", "effective_type": "date", "missing_count": 8600, "non_null_count": 1400, "is_queryable": true},
+    {"ordinal": 37, "source_name": "商品单位成本(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 38, "source_name": "实际商品成本(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 39, "source_name": "平台实际佣金(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 40, "source_name": "包装费用(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 41, "source_name": "商品毛利润(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true},
+    {"ordinal": 42, "source_name": "商品毛利率", "inferred_type": "number", "effective_type": "number", "missing_count": 1125, "non_null_count": 8875, "is_queryable": true},
+    {"ordinal": 43, "source_name": "订单贡献利润(元)", "inferred_type": "number", "effective_type": "number", "missing_count": 0, "non_null_count": 10000, "is_queryable": true}
+  ],
+  "metrics": [],
+  "metric_policy": {
+    "empty_means": "当前固定数据集没有自定义指标；预检跳过指定指标和版本核验。空列表不表示未来新增指标已核验，也不表示所有自然问法都有固定口径。",
+    "required_before_metric_answer_use": "若组织者为正式任务新增或修改指标，必须把指标名称、当前 revision、聚合和独立核验口径补入本清单，并重新核验答案。"
+  },
+  "observed_ranges": {
+    "交易日期": {"min": "2025-09-20", "max": "2026-11-30", "source": "只读分析库 MIN/MAX(c_0)"},
+    "退款完成日期": {"min": "2025-09-22", "max": "2026-12-02", "source": "只读分析库 MIN/MAX(c_36)，仅 1400 条非空"}
+  },
+  "known_data_quality": [
+    "退款完成日期有 8600 个空值，不能把它当作交易日期，也不能在未说明时把空值当作退款日期为零。",
+    "商品毛利率有 1125 个空值；平均值等指标必须明确是否忽略空值，旧 TC004 的问题已明确要求忽略空值。",
+    "以上缺失统计来自当前已确认数据集；导入新工作区时预检会逐项核对，不一致即阻断旧答案适用性。"
+  ],
+  "known_unsupported_fields": {
+    "status": "NOT_FULLY_AUDITED",
+    "fields": [],
+    "note": "尚未逐字段完成语义/查询支持审计；空列表不是‘全部字段均已验证可分析’的声明。遇到不支持字段应记录实际错误，不编造支持结论。"
+  },
+  "answer_applicability": {
+    "golden_case_file": "evals/cases/eval_cases.json",
+    "golden_case_count": 16,
+    "golden_case_file_sha256": "896f0a775955b1e6d93c60ef0437a8fba641d18650ef37a76574bd98db714cb9",
+    "golden_case_binding_policy": "预检核对原文件 SHA-256 与案例数；若未来经批准修改问题或期望，必须同步更新本指纹并重新审核，不得为让测试转绿而放宽预期。",
+    "history_warning": "16/16 是 2026-12-11 的历史基线，不是本轮真实模型复跑结果。",
+    "prefix_matching": "部分表格案例只校验期望前缀或关键行；复跑报告必须保留这一限制，不得宣称为全量结果等价。",
+    "tolerance_and_filters": "过滤条件、时间范围、聚合、排序、limit 和数值容差以 eval_cases.json 各 case/turn 的 question 与 check 为准；本文件不复制第二份可能冲突的答案。",
+    "different_hash_policy": "哈希或字段类型不匹配时，不得沿用 16 题预期；必须重新用独立计算器或人工固定结果核验。"
+  }
+}

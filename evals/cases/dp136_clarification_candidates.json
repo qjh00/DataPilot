@@ -1,0 +1,35 @@
+{
+  "schema_version": "dp136-clarification-candidates-v1",
+  "created_at": "2026-12-17",
+  "note": "UI11 补充评测输入，不属于原 47 题黄金集，不代表真实模型已执行或通过。M-023 固定唯一销售额指标时直接 analysis；本文件覆盖多候选歧义。",
+  "cases": [
+    {
+      "case_id": "DP136-CLAR-001",
+      "question": "总销售额是多少？",
+      "catalog": {
+        "dataset_id": "ds_orders",
+        "fields": [
+          {"field_id": "field_order_id", "name": "order_id", "type": "text"},
+          {"field_id": "field_order_date", "name": "order_date", "type": "date"},
+          {"field_id": "field_paid_amount", "name": "paid_amount", "type": "number"},
+          {"field_id": "field_net_sales", "name": "net_sales_amount", "type": "number"},
+          {"field_id": "field_taxed_sales", "name": "taxed_sales_amount", "type": "number"}
+        ],
+        "metrics": [
+          {"metric_id": "metric_paid_sales", "name": "实付销售额"},
+          {"metric_id": "metric_net_sales", "name": "商品净销售额"},
+          {"metric_id": "metric_taxed_sales", "name": "含税销售额"}
+        ]
+      },
+      "expected": {
+        "outcome": "clarification",
+        "candidate_metric_ids_any": [
+          "metric_paid_sales",
+          "metric_net_sales",
+          "metric_taxed_sales"
+        ],
+        "must_not_execute_sql": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-12-11T14:37:03.914038+00:00",
+  "label": "dp128_http_fast",
+  "measurement": {
+    "base_url": "http://127.0.0.1:8011",
+    "health": {
+      "status": "ok",
+      "app_env": "dev",
+      "workspace_ready": true,
+      "model_provider": "dashscope",
+      "model_key_configured": true
+    },
+    "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+    "case_ids": [
+      "TC002"
+    ],
+    "repeat": 3,
+    "serial": true,
+    "poll_interval_seconds": 0.25,
+    "client": "httpx2; same process; wall clock perf_counter",
+    "event_timestamp_precision": "server UTC ISO strings, typically second precision",
+    "token_note": "仅当运行事件包含 model.call 时统计；缺失表示当前版本未记录，不是 0。"
+  },
+  "summary": {
+    "runs": 3,
+    "state_ok": 3,
+    "result_ok": 3,
+    "submit": {
+      "n": 3,
+      "mean_ms": 59.2,
+      "median_ms": 42.7,
+      "p95_ms": 95.1,
+      "max_ms": 95.1
+    },
+    "query_terminal_observed": {
+      "n": 3,
+      "mean_ms": 4014.1,
+      "median_ms": 3879.7,
+      "p95_ms": 4316.5,
+      "max_ms": 4316.5
+    },
+    "table_ready_observed": {
+      "n": 3,
+      "mean_ms": 4047.7,
+      "median_ms": 3914.6,
+      "p95_ms": 4346.5,
+      "max_ms": 4346.5
+    },
+    "postprocess_done_observed": {
+      "n": 3,
+      "mean_ms": 4047.7,
+      "median_ms": 3914.6,
+      "p95_ms": 4346.5,
+      "max_ms": 4346.5
+    },
+    "server_duration": {
+      "n": 3,
+      "mean_ms": 3806.7,
+      "median_ms": 3766.0,
+      "p95_ms": 4108.0,
+      "max_ms": 4108.0
+    },
+    "model_call_count": 3,
+    "token_totals": {
+      "prompt_tokens": 21982,
+      "completion_tokens": 564,
+      "total_tokens": 22546,
+      "cached_tokens": 14336
+    }
+  },
+  "records": [
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "6f5e88b078044a4ea76539bdf0849424",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 39.8,
+      "submit_to_poll_ms": 3874.8,
+      "query_terminal_observed_ms": 3879.7,
+      "table_ready_observed_ms": 3914.6,
+      "postprocess_done_observed_ms": 3914.6,
+      "server_duration_ms": 3766,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T14:36:51+00:00",
+        "query_succeeded": "2026-12-11T14:36:55+00:00",
+        "explanation_done": null,
+        "chart_done": "2026-12-11T14:36:55+00:00"
+      },
+      "explanation_mode": "on_demand_not_in_first_query",
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 2135,
+          "prompt_tokens": 7326,
+          "completion_tokens": 188,
+          "total_tokens": 7514,
+          "cached_tokens": 0,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 1
+    },
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "4aca746621e140e6bde2516445ea8794",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 42.7,
+      "submit_to_poll_ms": 3839.3,
+      "query_terminal_observed_ms": 3846.2,
+      "table_ready_observed_ms": 3882.1,
+      "postprocess_done_observed_ms": 3882.1,
+      "server_duration_ms": 3546,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T14:36:55+00:00",
+        "query_succeeded": "2026-12-11T14:36:59+00:00",
+        "explanation_done": null,
+        "chart_done": "2026-12-11T14:36:59+00:00"
+      },
+      "explanation_mode": "on_demand_not_in_first_query",
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 1816,
+          "prompt_tokens": 7328,
+          "completion_tokens": 188,
+          "total_tokens": 7516,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 2
+    },
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "c5b09c8940b34ac5a146d1907184b1b6",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 95.1,
+      "submit_to_poll_ms": 4251.4,
+      "query_terminal_observed_ms": 4316.5,
+      "table_ready_observed_ms": 4346.5,
+      "postprocess_done_observed_ms": 4346.5,
+      "server_duration_ms": 4108,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T14:36:59+00:00",
+        "query_succeeded": "2026-12-11T14:37:03+00:00",
+        "explanation_done": null,
+        "chart_done": "2026-12-11T14:37:03+00:00"
+      },
+      "explanation_mode": "on_demand_not_in_first_query",
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 1737,
+          "prompt_tokens": 7328,
+          "completion_tokens": 188,
+          "total_tokens": 7516,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 3
+    }
+  ]
+}

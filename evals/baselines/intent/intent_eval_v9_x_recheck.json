@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-08T20:07:03Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 60,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v9",
+    "schema_version": "1.0",
+    "sha256": "595a9306a1bd46d456ab85bdc94c5df95f2b4faa128a5a2a2384a5c1a9c4a30e",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 2,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 0.0,
+    "match_count": 0,
+    "struct_failure_count": 2,
+    "error_count": 2,
+    "ok_count": 0,
+    "token_total": 5653,
+    "token_avg_per_case": 2826.5,
+    "elapsed_total_ms": 77049.5,
+    "elapsed_avg_ms": 38524.8
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 2,
+      "match": 0
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "X-003",
+      "category": "跨数据集联合",
+      "question": "列出2026年1月1日的订单明细和对应的广告花费",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "rows",
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": null,
+        "dimensions": [
+          "field_order_id",
+          "field_ads_cost"
+        ],
+        "has_filters": false,
+        "time_range": {
+          "start": "2026-01-01",
+          "end": "2026-01-01"
+        },
+        "outcome_any": null,
+        "dataset_refs_min": [
+          "ds_ads"
+        ],
+        "relation_refs": [
+          "rel_order_ads"
+        ]
+      },
+      "actual_outcome": null,
+      "status": "pydantic_validation_error",
+      "elapsed_ms": 17045.8,
+      "usage": {
+        "prompt_tokens": 3989,
+        "completion_tokens": 1664,
+        "total_tokens": 5653
+      },
+      "eval": null,
+      "error": "1 validation error for ModelOutput\nanalysis.order_by\n  Input should be a valid array [type=list_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type",
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"rows\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_order_id\"\n      },\n      {\n        \"field_id\": \"field_amount\"\n      },"
+    },
+    {
+      "case_id": "X-006",
+      "category": "跨数据集联合",
+      "question": "广告花费最多的前3个订单分别花了多少，销售金额是多少？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_ads_cost",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          "field_order_id"
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": [
+          "ds_ads"
+        ],
+        "relation_refs": [
+          "rel_order_ads"
+        ]
+      },
+      "actual_outcome": null,
+      "status": "exception:APITimeoutError",
+      "elapsed_ms": 60003.7,
+      "usage": {},
+      "eval": null,
+      "error": "Request timed out.",
+      "raw_text_head": null
+    }
+  ]
+}

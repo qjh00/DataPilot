@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-11T08:47:09Z",
+  "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+  "question": "所有订单的商品净销售额合计是多少？",
+  "model": "qwen3.8-flash",
+  "mode": "realtime; interleaved v14/v15; no SQL/explanation/chart",
+  "note": "小样本仅作收益筛查；缓存受公共前缀、TTL和负载影响，不代表账单承诺。",
+  "summary": {
+    "v14": {
+      "n": 3,
+      "elapsed_median_ms": 4776.9,
+      "elapsed_mean_ms": 4882.1,
+      "prompt_tokens_sum": 21900,
+      "completion_tokens_sum": 1475,
+      "cached_tokens_sum": 14336,
+      "cached_observed": true
+    },
+    "v15": {
+      "n": 3,
+      "elapsed_median_ms": 4531.5,
+      "elapsed_mean_ms": 4768.3,
+      "prompt_tokens_sum": 21900,
+      "completion_tokens_sum": 1439,
+      "cached_tokens_sum": 18432,
+      "cached_observed": true
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "version": "v14",
+      "elapsed_ms": 4035.2,
+      "prompt_tokens": 7300,
+      "completion_tokens": 352,
+      "total_tokens": 7652,
+      "cached_tokens": 0,
+      "content_length": 483
+    },
+    {
+      "iteration": 1,
+      "version": "v15",
+      "elapsed_ms": 4531.5,
+      "prompt_tokens": 7300,
+      "completion_tokens": 441,
+      "total_tokens": 7741,
+      "cached_tokens": 4096,
+      "content_length": 483
+    },
+    {
+      "iteration": 2,
+      "version": "v14",
+      "elapsed_ms": 5834.2,
+      "prompt_tokens": 7300,
+      "completion_tokens": 649,
+      "total_tokens": 7949,
+      "cached_tokens": 7168,
+      "content_length": 483
+    },
+    {
+      "iteration": 2,
+      "version": "v15",
+      "elapsed_ms": 5919.7,
+      "prompt_tokens": 7300,
+      "completion_tokens": 648,
+      "total_tokens": 7948,
+      "cached_tokens": 7168,
+      "content_length": 483
+    },
+    {
+      "iteration": 3,
+      "version": "v14",
+      "elapsed_ms": 4776.9,
+      "prompt_tokens": 7300,
+      "completion_tokens": 474,
+      "total_tokens": 7774,
+      "cached_tokens": 7168,
+      "content_length": 483
+    },
+    {
+      "iteration": 3,
+      "version": "v15",
+      "elapsed_ms": 3853.7,
+      "prompt_tokens": 7300,
+      "completion_tokens": 350,
+      "total_tokens": 7650,
+      "cached_tokens": 7168,
+      "content_length": 483
+    }
+  ]
+}

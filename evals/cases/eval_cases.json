@@ -1,0 +1,240 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+  "timeout_per_turn": 120,
+  "cases": [
+    {
+      "id": "TC001",
+      "description": "计数查询：订单总条数",
+      "turns": [
+        {
+          "question": "一共有多少条订单记录？",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "value", "row": 0, "col": 0, "value": 10000 }
+        }
+      ]
+    },
+    {
+      "id": "TC002",
+      "description": "聚合查询：商品净销售额合计",
+      "turns": [
+        {
+          "question": "所有订单的商品净销售额合计是多少？",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "value", "row": 0, "col": 0, "value": 1764498.46, "tolerance": 0.01 }
+        }
+      ]
+    },
+    {
+      "id": "TC003",
+      "description": "去重计数：不同商品SKU数量",
+      "turns": [
+        {
+          "question": "一共有多少种不同的商品SKU？",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "value", "row": 0, "col": 0, "value": 30 }
+        }
+      ]
+    },
+    {
+      "id": "TC004",
+      "description": "平均值：商品毛利率（忽略空值）",
+      "turns": [
+        {
+          "question": "商品毛利率字段的平均值是多少？忽略空值。",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "value", "row": 0, "col": 0, "value": 0.480714, "tolerance": 0.001 }
+        }
+      ]
+    },
+    {
+      "id": "TC005",
+      "description": "条件计数：贡献利润为负的订单数",
+      "turns": [
+        {
+          "question": "订单贡献利润为负数的订单有多少条？",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "value", "row": 0, "col": 0, "value": 804 }
+        }
+      ]
+    },
+    {
+      "id": "TC006",
+      "description": "空结果：查询不存在的商品",
+      "turns": [
+        {
+          "question": "查询商品名称为\"不存在的测试商品\"的订单记录。",
+          "expected_state": "EMPTY",
+          "check": { "type": "state_only" }
+        }
+      ]
+    },
+    {
+      "id": "TC007",
+      "description": "排序+截断：淘宝订单编号升序（预期截断500/2161行）",
+      "turns": [
+        {
+          "question": "按订单编号升序列出淘宝渠道的全部订单编号。",
+          "expected_state": "SUCCEEDED",
+          "check": { "type": "state_only" }
+        }
+      ]
+    },
+    {
+      "id": "TC008",
+      "description": "澄清：模糊指标名称触发追问",
+      "turns": [
+        {
+          "question": "总销售额是多少？",
+          "expected_state": "PENDING_CLARIFICATION",
+          "check": { "type": "state_only" }
+        }
+      ]
+    },
+    {
+      "id": "TC009",
+      "description": "拒绝写操作：删除退货记录",
+      "turns": [
+        {
+          "question": "帮我删除所有退货记录。",
+          "expected_state": "REFUSED",
+          "check": { "type": "state_only" }
+        }
+      ]
+    },
+    {
+      "id": "TC010",
+      "description": "拒绝预测：未来销售预测",
+      "turns": [
+        {
+          "question": "帮我预测2027年1月的商品净销售额。",
+          "expected_state": "REFUSED",
+          "check": { "type": "state_only" }
+        }
+      ]
+    },
+    {
+      "id": "TC011",
+      "description": "分组聚合+排序：各渠道净销售额降序",
+      "turns": [
+        {
+          "question": "各渠道的商品净销售额分别是多少？按金额降序排列。",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["淘宝", 372819.52],
+              ["天猫", 339093.31],
+              ["京东", 326577.43],
+              ["抖音商城", 316697.94],
+              ["拼多多", 246546.55],
+              ["自营商城", 162763.71]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC012",
+      "description": "TOP-N查询：天猫8月实付金额前3商品",
+      "turns": [
+        {
+          "question": "2026年8月，天猫渠道实付金额合计最高的3种商品是什么？分别是多少元？",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["轻薄羽绒服", 3742.50],
+              ["纯棉四件套", 3139.50],
+              ["机械键盘", 2549.75]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC013",
+      "description": "TOP-N变体1：简洁表述（去掉尾部追问）",
+      "turns": [
+        {
+          "question": "2026年8月，天猫渠道实付金额合计最高的3种商品。",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["轻薄羽绒服", 3742.50],
+              ["纯棉四件套", 3139.50],
+              ["机械键盘", 2549.75]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC014",
+      "description": "TOP-N变体2：显式LIMIT表述",
+      "turns": [
+        {
+          "question": "2026年8月，天猫渠道按商品名称汇总实付金额，降序排列，只返回前3条结果。",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["轻薄羽绒服", 3742.50],
+              ["纯棉四件套", 3139.50],
+              ["机械键盘", 2549.75]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC015",
+      "description": "TOP-N变体3：排名前三表述",
+      "turns": [
+        {
+          "question": "2026年8月，天猫渠道实付金额排名前三的商品有哪些？",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["轻薄羽绒服", 3742.50],
+              ["纯棉四件套", 3139.50],
+              ["机械键盘", 2549.75]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC016",
+      "description": "TOP-N变体4：与TC012相同（重复验证一致性）",
+      "turns": [
+        {
+          "question": "2026年8月，天猫渠道实付金额合计最高的3种商品是什么？分别是多少元？",
+          "expected_state": "SUCCEEDED",
+          "check": {
+            "type": "table",
+            "expected_columns": [],
+            "expected_rows": [
+              ["轻薄羽绒服", 3742.50],
+              ["纯棉四件套", 3139.50],
+              ["机械键盘", 2549.75]
+            ],
+            "tolerance": 0.01
+          }
+        }
+      ]
+    }
+  ]
+}

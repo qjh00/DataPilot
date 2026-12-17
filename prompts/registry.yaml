@@ -1,0 +1,209 @@
+version: 1
+prompts:
+  - prompt_id: shared.safety_rules
+    version: v1
+    file: shared/safety_rules.v1.md
+    schema_version: "1.0"
+    model_family: any
+    status: active
+    sha256: d749da05d56ac9d82e0d8fa8abceec52fab4bf7b7cdf68525356a66c9a2317f2
+    changelog: 初始共享安全规则：禁止 SQL/路径/工具，数据不可信
+    updated_at: "2026-12-04"
+  - prompt_id: intent.parse_intent
+    version: v1
+    file: intent/parse_intent.v1.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: e556cbaf84e70cb1068788197f9f4730526ab51b4c1e2de1ec1a6b3133df1980
+    changelog: 初始问题解析提示词：输出 ModelOutput 信封，三选一结果体；v2 新增 rows kind 明确化 + 澄清条件明确化
+    updated_at: "2026-12-05"
+  - prompt_id: intent.parse_intent
+    version: v2
+    file: intent/parse_intent.v2.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: c18bbdfc198b433073f0c362852ba839e16f2f438a6e5b93bae5743b3e3a7902
+    changelog: 新增判定要点：1)"有多少条"→rows kind（不要选字段做 count）；2)极度模糊问题（缺 metric/field/time 中至少两个）→ clarification；3) dimensions/filters/order_by 禁止编造 field_id
+    updated_at: "2026-12-05"
+  - prompt_id: intent.parse_intent
+    version: v3
+    file: intent/parse_intent.v3.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 6efce227dec82a79e529991d0fbdfca2723c0eb36e4b18d1573231272d9d1442
+    changelog: 新增日期范围感知：1)注入当前日期 {{current_date}}；2)目录日期字段带 date_min/date_max；3)判定要点新增"日期范围判定"规则——用 date_min~date_max 区分历史/未来，不把年份一律当未来
+    updated_at: "2026-12-06"
+  - prompt_id: intent.parse_intent
+    version: v4
+    file: intent/parse_intent.v4.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 8f4a3c0363b917b0b79204316aa170d381363c582daa3f276a67e39eee705ad3
+    changelog: 新增数量查询和排序限制判定：1)"有多少条/多少个/总数"→count聚合（修正v2的rows kind误导）；2)"多少种"→count_distinct；3)"最高的N个/前N名"→order_by desc + limit N；4)"各X的Y按Z排序"→dimensions+measure+order_by三者齐备；5)"列出/显示/明细"→rows kind
+    updated_at: "2026-12-07"
+  - prompt_id: intent.parse_intent
+    version: v5
+    file: intent/parse_intent.v5.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 8d18f9fb40345fbd58d498b572ff8457d07913ebdcedad1f4beaff4d3a39e0a3
+    changelog: 整合三大判定规则：1)计数意图识别（COUNT/COUNT DISTINCT/SUM/rows核心原则：按结果需求判断类型）；2)字段精确匹配（不替换相近字段、括号单位识别、多候选→澄清）；3)TopN排名识别（分组聚合→排序→LIMIT、完整JSON示例2个）
+    updated_at: "2026-12-07"
+  - prompt_id: intent.parse_intent
+    version: v6
+    file: intent/parse_intent.v6.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 75e55c851d7ad2b61f239b550494e94d08c328454c6b13152cb0c464eb903477
+    changelog: 新增收窄版规则四（仅最高级短语默认指标推断）：「卖得最好/业绩最好」→实付金额sum、「最赚钱」→商品毛利润sum、「退货最多」→退货数量sum；仅授权映射表内推断，非最高级模糊提问（毛利率怎么样）与目录外衍生概念（退货率）仍返回 clarification；删除宽版"不确定时选最贴近字段"兜底
+    updated_at: "2026-12-07"
+  - prompt_id: intent.parse_intent
+    version: v7
+    file: intent/parse_intent.v7.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 60907f6cb1773b05587f8073c85af9d5440e85524c27e9db75c258a79277ad5d
+    changelog: FR-033 修复重试（DEC-20261208-45 Q3=A）：新增【上次解析失败反馈】区与 {{repair_feedback}} 变量（无反馈为空；有反馈时按反馈修正后重新输出）；其余文字与 v6 逐字一致
+    updated_at: "2026-12-08"
+  - prompt_id: intent.parse_intent
+    version: v8
+    file: intent/parse_intent.v8.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 63d505b4a727ccfe04a454113643f98d6330fa057e7cf4a4bec97de52e4f7dce
+    changelog: DEC-20261208-46 方案 A 边界稳定性（黄金回归 30/30@v8 通过后切 active）：新增【规则零：取数意图优先】——"导出/下载/保存/发给我"等动作词一律按取数处理绝不因动作词拒答，仅"删除/修改/写入/清空"等真写操作才 WRITE_REQUEST（"导出并删除"按写操作拒答）；带明确时间/过滤条件的"XX的数据/明细/记录"且无统计指标→rows 明细查询（不澄清不拒答）；无时间无过滤无指标的极度模糊提问仍 clarification；其余文字与 v7 逐字一致。DEC-20261209-57 起由 v10 接任，转 deprecated 保留回滚
+    updated_at: "2026-12-08"
+  - prompt_id: clarification.clarify
+    version: v1
+    file: clarification/clarify.v1.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: active
+    sha256: 78c91308d549ea33b32e3e70a810e2e24fbd9e7d5f6fce2e85de1fec85cc7182
+    changelog: 初始澄清问题生成提示词
+    updated_at: "2026-12-04"
+  - prompt_id: explanation.explain
+    version: v1
+    file: explanation/explain.v1.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: active
+    sha256: fa69b7cf0ba7b83849a97bda9b6005eff15a72613ec19ca998544bc1070ee6b3
+    changelog: 初始受限结果解释提示词：只引用输入里的数字、不说因果、不建议决策
+    updated_at: "2026-12-05"
+  - prompt_id: intent.parse_intent
+    version: v9
+    file: intent/parse_intent.v9.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 595a9306a1bd46d456ab85bdc94c5df95f2b4faa128a5a2a2384a5c1a9c4a30e
+    changelog: V1.2 关联引用新增区块（dataset_refs/relation_refs 规则 + relations 关联清单变量），其余与 v8 一致；黄金回归 28/36 未达标（格式违约~25%：refs 误放顶层/order_by null），按 DEC-20261209-57 不切 active
+    updated_at: "2026-12-09"
+  - prompt_id: intent.parse_intent
+    version: v10
+    file: intent/parse_intent.v10.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: b104087ffe537858278062e17c0f1df16e22fad1d38a4c70853c8ffb490cb6bd
+    changelog: DEC-20261209-57 格式硬化（判定规则不变）：1)analysis 结构示例补 dataset_refs/relation_refs 字段并加"格式硬性要求"（refs 嵌 analysis 内禁顶层、数组禁 null 无则 []）；2)Top N 无时间范围默认全部历史不澄清；3)关联引用区强化字段位置；黄金回归 36/36 达标（格式违约 0 + 存量 30/30 + 跨数据集 6/6，X-003/X-006 考题期望经负责人复核修正漏写显示列后全对）切 active
+    updated_at: "2026-12-09"
+  - prompt_id: intent.parse_intent
+    version: v11
+    file: intent/parse_intent.v11.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 5cad599d73fd7fbece18d3e53f92692eb534843ae6075b870c90ab5093a587d7
+    changelog: FR-066 多轮分析（DEC-20261209-69/70）：1)新增【多轮继承规则】——previous 上下文（上一轮问题+intent+受限结果摘要）下未提及要素默认继承、明确表达覆盖上下文、输出完整意图；2)新增【澄清问答使用规则】——clarifications 问答合并进意图、已答要素不再追问；其余文字与 v10 逐字一致。黄金回归达标（47 ：结构 100%、拒答 100%、综合匹配 95.7%=45/47，存量 M 30/30 劣化；证据 scripts/_eval_output/intent_eval_v11_r2.json）切 active；v12 切 active 后（DEC-20261209-72）转 deprecated，只读保留可回滚
+    updated_at: "2026-12-10"
+  - prompt_id: intent.parse_intent
+    version: v12
+    file: intent/parse_intent.v12.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 70b2e732737032448ee4ca44d1458fd04f8fe81f54284457e386cd5f959232d9
+    changelog: 方案 A（DEC-20261209-72）澄清问题硬化：澄清问题必须可结构化应答——questions 每问 kind 一律 single_choice（禁 text）、option_ids 必须 1~10 个非空选项值（字段类填 field_id、指标/时间类填语义值）、问题必须仅凭选项可回答；其余文字与 v11 逐字一致。黄金回归达标（47 题：结构 100%、拒答 100%、综合匹配 95.7%=45/47 与 v11 持平零劣化，澄清问题可点选结构检查 8/8 全过；证据 scripts/_eval_output/intent_eval_v12.json）切 active，v11 deprecated 只读保留可回滚。DEC-20261210-78 v14 黄金回归 47/47 达标切 active 后转 deprecated，只读保留可回滚
+    updated_at: "2026-12-10"
+  - prompt_id: intent.parse_intent
+    version: v13
+    file: intent/parse_intent.v13.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: f4791cba2053bd9967ec0cec3d51756540823be8296baf6da2087dce80520500
+    changelog: DP-092（P3/P4 修复，DEC-20261210-73/74）：1)【字段引用填写规则】——analysis 字段引用一律填字段 name（禁抄 UUID 编号，继承上下文编号除外，同名跨数据集用 <dataset_id>.<name> 限定），配合服务端名称→field_id 确定性解析器；2)【规则五：明细显示列】——rows 明细查询 dimensions 只放用户点名字段并按表述顺序排列（X-003 修复）；3)【多轮继承规则】新增过滤限定必须生成 filters 条目（T-004 强化）；判定规则零~四/关联引用/澄清问答与 v12 一致。黄金回归按负责人决定暂缓攒批（DEC-20261210-74），未过回归不切 active，v12 继续 active 可回滚
+    updated_at: "2026-12-10"
+  - prompt_id: intent.parse_intent
+    version: v14
+    file: intent/parse_intent.v14.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 05e5ec8a036ecff0307d82631d9175404b0a32b655c4a845038b838ed9ebb993
+    changelog: DEC-20261210-78 M-027 处置（负责人拍板）：【规则五：明细显示列】微调——新增"用户未点名任何要显示的字段时 dimensions 输出空数组 []（展示全部字段），禁止默认添加编号/主键字段"，示例补"下载2026年8月的订单明细。→ dimensions=[]"；其余文字与 v13 逐字一致。配套 field_reference.py 主数据集限定引用解析修复（X-001/X-003/X-006 根因）。黄金回归 47/47 = 100%（结构 100%、拒答 100% 9/9、analysis 29/29，X-003/T-004 全绿；证据 scripts/_eval_output/intent_eval_v14_golden47.json）达标切 active（DEC-20261210-78），v12 deprecated 只读保留可回滚
+    updated_at: "2026-12-10"
+  - prompt_id: intent.parse_intent
+    version: v15
+    file: intent/parse_intent.v15.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 18473ea6545b5ecdc1411dcb17f8f155839f0340d22dd35b81f956491b5b1fb0
+    changelog: DP-126 稳定前缀缓存实验（未切 active）：仅将当前日期、数据集目录、对话上下文、修复反馈、用户问题五个动态区块移动到全部规则之后；非空行多重集合与 v14 完全一致，七个模板变量不变。须通过结构/黄金回归并观察到可重复缓存或延迟收益后才可申请启用
+    updated_at: "2026-12-11"
+  - prompt_id: intent.parse_intent
+    version: v16
+    file: intent/parse_intent.v16.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 1c0ec1f41a91aa97b9318370a28874fd9a2508153bac3f47727ada2646359c7a
+    changelog: DP-135 自然时间趋势候选（未启用，真实模型与黄金回归 pending）：保留 v14 全部规则，新增 dimensions[].grain=week/month/quarter，明确 time_range 过滤不等于分组粒度；仅单日期维度+单聚合指标，趋势拒绝 order_by/limit、额外维度、rows、补零/环比/预测。active 保持 v14，禁止仅凭离线契约测试切换
+    updated_at: "2026-12-14"
+  - prompt_id: intent.parse_intent
+    version: v17
+    file: intent/parse_intent.v17.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: 06b2750bd613c72719b951ada11ac59faa737a662b14b1e4e418754143392170
+    changelog: REM-01 历史早于 date_min 候选（未启用，真实模型与黄金回归 pending）：仅将完全早于数据最小值的日期从 OUT_OF_SCOPE 拒答改为正常 analysis + 绝对时间过滤，由确定性查询返回 EMPTY；部分重叠和未来预测规则不变。v14 保持 active，未通过真实模型门禁不得切换
+    updated_at: "2026-12-15"
+  - prompt_id: intent.parse_intent
+    version: v18
+    file: intent/parse_intent.v18.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: active
+    sha256: d16d775615a2ea340de9933871eeb453bc6223d3e512c814d2da4cef1f9208b1
+    changelog: REM-01/02 日期空结果 + 自然趋势：保留 v16 的 week/month/quarter grain 契约，合并 v17 的过早历史日期正常取数规则；其余安全、多轮、字段引用和关联规则不变。2026-12-15 经负责人批准并禁用修复重试后，v17 3/3 日期场景通过；v18 首轮15次同会话探针暴露上下文继承，不作为独立准确率；最终每题新会话的12/12趋势场景通过完整结果与CSV回算，另有3个日期场景输出符合预期。证据 .qa-runtime/remediation-20261215/v17-date-results.json、v18-fresh-trend-results.json、trend-independent-verification.json。完整47题真实模型黄金回归尚未重跑，不能据此宣称整体匹配率达标；v14/v16/v17 保留可回滚
+    updated_at: "2026-12-15"
+  - prompt_id: report.summarize
+    version: v1
+    file: report/summarize.v1.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: deprecated
+    sha256: d07d4ab1c51205f3a3a7e25bc6823461bc2ade31565ff5c0138212d42cfc515b
+    changelog: FR-068 周报/月报受限解读（DEC-20261210-84 拍板二）：输入受限数值摘要（槽位指标名/本期/上期/环比，不含明细行），输出每槽位 1~2 句 JSON（sections）；只引用输入数字、禁写具体日期、禁因果、禁决策建议、禁创造新指标；服务端数字双校验（±0.01）+ 降级模板文本
+    updated_at: "2026-12-10"
+  - prompt_id: report.summarize
+    version: v2
+    file: report/summarize.v2.md
+    schema_version: "1.0"
+    model_family: qwen
+    status: active
+    sha256: 3a63d85f09958b3d4bc17ac8162b7f90a45bd5f33ab5aebda368c58dbda32c22
+    changelog: REM-04 明确 change_pct 带符号方向与 change_abs_pct 下降/上升幅度的用法，配合逐槽位数字溯源；其余结构、禁止日期/因果/建议和安全规则不变。v1 保留用于历史复现与回滚
+    updated_at: "2026-12-15"

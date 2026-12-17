@@ -1,0 +1,326 @@
+{
+  "generated_at": "2026-12-11T08:45:35Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 90,
+    "max_output_tokens": 1500,
+    "enable_thinking": "provider_default"
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v15",
+    "schema_version": "1.0",
+    "sha256": "18473ea6545b5ecdc1411dcb17f8f155839f0340d22dd35b81f956491b5b1fb0",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 6,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 6,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 6,
+    "token_total": 39297,
+    "token_avg_per_case": 6549.5,
+    "elapsed_total_ms": 86326.6,
+    "elapsed_avg_ms": 14387.8
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 5,
+      "match": 5
+    },
+    "clarification": {
+      "total": 1,
+      "match": 1
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "M-001",
+      "category": "明确查询",
+      "question": "所有订单的销售金额合计是多少？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 6102.4,
+      "usage": {
+        "prompt_tokens": 5269,
+        "completion_tokens": 391,
+        "total_tokens": 5660,
+        "cached_tokens": 0
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [],\n    \"time_range\": null,\n    \"filters\": [],\n   "
+    },
+    {
+      "case_id": "M-006",
+      "category": "明确查询",
+      "question": "按销售金额从高到低，列出各渠道的销售金额合计，最多 10 个。",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          {
+            "field_id": "field_channel"
+          }
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 4157.1,
+      "usage": {
+        "prompt_tokens": 5177,
+        "completion_tokens": 416,
+        "total_tokens": 5593,
+        "cached_tokens": 4096
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"channel_code\"\n     "
+    },
+    {
+      "case_id": "M-010",
+      "category": "缺失信息",
+      "question": "查一下订单。",
+      "expected": {
+        "outcome": "clarification",
+        "reason_code": null,
+        "measure_kind": null,
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": null,
+        "dimensions": null,
+        "has_filters": null,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "clarification",
+      "status": "ok",
+      "elapsed_ms": 25251.1,
+      "usage": {
+        "prompt_tokens": 5142,
+        "completion_tokens": 2413,
+        "total_tokens": 7555,
+        "cached_tokens": 4096
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "clar_questions_answerable": true
+        },
+        "raw_expected_outcome": "clarification",
+        "raw_actual_outcome": "clarification",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"clarification\",\n  \"analysis\": null,\n  \"clarification\": {\n    \"schema_version\": \"1.0\",\n    \"missing\": [\n      \"metric\",\n      \"time_range\"\n    ],\n    \"questions\": [\n      {\n        \"question_id\": \"q1\",\n        \"text\": \"您想查看订单数量还是订单明细？\",\n        \"kind\": \"sing"
+    },
+    {
+      "case_id": "M-024",
+      "category": "指标查询",
+      "question": "哪个品类的退货率最高？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "metric",
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": "metric_return_rate",
+        "dimensions": [
+          "field_category"
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 9449.1,
+      "usage": {
+        "prompt_tokens": 5224,
+        "completion_tokens": 591,
+        "total_tokens": 5815,
+        "cached_tokens": 4096
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "metric_id": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"metric\",\n      \"metric_id\": \"退货率\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"category_code\"\n      }\n    ],\n    \"time_range\": "
+    },
+    {
+      "case_id": "X-006",
+      "category": "跨数据集联合",
+      "question": "广告花费最多的前3个订单分别花了多少，销售金额是多少？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_ads_cost",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          "field_order_id",
+          "field_amount"
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": [
+          "ds_ads"
+        ],
+        "relation_refs": [
+          "rel_order_ads"
+        ]
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 29380.5,
+      "usage": {
+        "prompt_tokens": 5459,
+        "completion_tokens": 2980,
+        "total_tokens": 8439,
+        "cached_tokens": 4096
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true,
+          "dataset_refs_min": true,
+          "relation_refs": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"ads_cost\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"ds_orders.order_i"
+    },
+    {
+      "case_id": "T-004",
+      "category": "多轮继承",
+      "question": "只看天猫的",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          {
+            "field_id": "field_channel"
+          }
+        ],
+        "has_filters": true,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 11986.4,
+      "usage": {
+        "prompt_tokens": 5421,
+        "completion_tokens": 814,
+        "total_tokens": 6235,
+        "cached_tokens": 5120
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"channel_code\"\n     "
+    }
+  ]
+}

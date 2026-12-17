@@ -1,0 +1,9 @@
+order_id,order_date,category_code,channel_code,quantity,unit_price,amount,status
+A001,2026-01-01,phone,tmall,2,100.00,200.00,paid
+A002,2026-01-01,phone,jd,1,150.00,150.00,paid
+A003,2026-01-02,accessory,tmall,5,20.00,100.00,paid
+A004,2026-01-02,accessory,douyin,3,30.00,90.00,refunded
+A005,2026-01-03,appliance,tmall,1,500.00,500.00,paid
+A006,2026-01-03,phone,douyin,2,120.00,240.00,paid
+A007,2026-01-04,appliance,jd,1,450.00,450.00,paid
+A008,2026-01-04,accessory,tmall,,25.00,0.00,paid

@@ -1,0 +1,61 @@
+# =============================================================
+# DataPilot — GitHub 发布版 .gitignore
+# 说明：运行时数据、密钥、依赖、IDE 私人配置一律不入 Git；
+#       精选的 evals/baselines/ 和完整的 prompts/ 版本库保留。
+# =============================================================
+
+# ---- 本地密钥，绝不提交 ----
+.env
+.env.local
+.env.*.local
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.eggs/
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---- 工作区运行数据（全部为本地状态，无版本价值） ----
+.dp-pids.json
+.dp096/
+/.qa-runtime/
+/.trae/
+.screenshots/
+data/            # SQLite 元数据库、分析库、用户上传文件
+/exports/        # 运行时导出的 PNG/CSV/Markdown（根目录 only）
+logs/
+backup/
+experiments/
+*.db *.db-shm *.db-wal *.db-journal
+*.sqlite *.sqlite3
+backend.out.log backend.err.log
+frontend.out.log frontend.err.log
+*.pid
+
+# ---- AI 评估原始报告（自动生成，含运行时路径和环境信息） ----
+scripts/_*.py
+/evals/reports/**
+!/evals/reports/.gitkeep
+/evals/__pycache__/
+# 精选、脱敏的 evals/baselines/ 证据纳入 Git，不套用 reports 忽略规则
+!/evals/baselines/
+
+# ---- 前端与构建产物 ----
+node_modules/
+dist/
+frontend/dist/
+*.local
+
+# ---- IDE 与操作系统 ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

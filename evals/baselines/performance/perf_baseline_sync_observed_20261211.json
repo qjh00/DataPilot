@@ -1,0 +1,495 @@
+{
+  "generated_at": "2026-12-11T08:01:54.215409+00:00",
+  "label": "baseline_sync_observed_20261211",
+  "measurement": {
+    "base_url": "http://127.0.0.1:8000",
+    "health": {
+      "status": "ok",
+      "app_env": "dev",
+      "workspace_ready": true,
+      "model_provider": "dashscope",
+      "model_key_configured": true
+    },
+    "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+    "case_ids": [
+      "TC002",
+      "TC012",
+      "TC009"
+    ],
+    "repeat": 3,
+    "serial": true,
+    "poll_interval_seconds": 0.25,
+    "client": "httpx2; same process; wall clock perf_counter",
+    "event_timestamp_precision": "server UTC ISO strings, typically second precision",
+    "token_note": "仅当运行事件包含 model.call 时统计；缺失表示当前版本未记录，不是 0。"
+  },
+  "summary": {
+    "runs": 9,
+    "state_ok": 9,
+    "result_ok": 9,
+    "submit": {
+      "n": 9,
+      "mean_ms": 12396.0,
+      "median_ms": 15163.0,
+      "p95_ms": 20090.3,
+      "max_ms": 20090.3
+    },
+    "query_terminal_observed": {
+      "n": 9,
+      "mean_ms": 12434.2,
+      "median_ms": 15197.4,
+      "p95_ms": 20126.6,
+      "max_ms": 20126.6
+    },
+    "table_ready_observed": {
+      "n": 6,
+      "mean_ms": 17157.9,
+      "median_ms": 16830.2,
+      "p95_ms": 20162.4,
+      "max_ms": 20162.4
+    },
+    "postprocess_done_observed": {
+      "n": 9,
+      "mean_ms": 12450.9,
+      "median_ms": 15220.3,
+      "p95_ms": 20162.5,
+      "max_ms": 20162.5
+    },
+    "server_duration": {
+      "n": 9,
+      "mean_ms": 6386.2,
+      "median_ms": 6639.0,
+      "p95_ms": 9625.0,
+      "max_ms": 9625.0
+    },
+    "model_call_count": 15,
+    "token_totals": {
+      "prompt_tokens": 70578,
+      "completion_tokens": 6493,
+      "total_tokens": 77071,
+      "cached_tokens": 65024
+    }
+  },
+  "records": [
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "5e70de162d1445e9ab98ff5c21a8b4ba",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 15163.0,
+      "submit_to_poll_ms": 57.3,
+      "query_terminal_observed_ms": 15197.4,
+      "table_ready_observed_ms": 15220.2,
+      "postprocess_done_observed_ms": 15220.3,
+      "server_duration_ms": 8452,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:00:02+00:00",
+        "query_succeeded": "2026-12-11T08:00:10+00:00",
+        "explanation_done": "2026-12-11T08:00:17+00:00",
+        "chart_done": "2026-12-11T08:00:10+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 7820,
+          "prompt_tokens": 7364,
+          "completion_tokens": 492,
+          "total_tokens": 7856,
+          "cached_tokens": 6656,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 6615,
+          "prompt_tokens": 1420,
+          "completion_tokens": 604,
+          "total_tokens": 2024,
+          "cached_tokens": 0,
+          "prompt_version": "v1"
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 1
+    },
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "b2624c0dc7ef4edfb36ab97834c70ed3",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 13791.6,
+      "submit_to_poll_ms": 39.3,
+      "query_terminal_observed_ms": 13814.1,
+      "table_ready_observed_ms": 13830.9,
+      "postprocess_done_observed_ms": 13831.0,
+      "server_duration_ms": 8828,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:00:17+00:00",
+        "query_succeeded": "2026-12-11T08:00:26+00:00",
+        "explanation_done": "2026-12-11T08:00:31+00:00",
+        "chart_done": "2026-12-11T08:00:26+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 8013,
+          "prompt_tokens": 7364,
+          "completion_tokens": 584,
+          "total_tokens": 7948,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 4894,
+          "prompt_tokens": 1420,
+          "completion_tokens": 457,
+          "total_tokens": 1877,
+          "cached_tokens": 1024,
+          "prompt_version": "v1"
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 2
+    },
+    {
+      "case_id": "TC002",
+      "question": "所有订单的商品净销售额合计是多少？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "a288e9b83e034980b679ad39cb2a7d09",
+      "result_hash": "f10f4fe8758db6f13c407613899fd90a1955553185c21ea1abc34322c99cc413",
+      "row_count": 1,
+      "total_row_count": 1,
+      "truncated": false,
+      "submit_ms": 15225.6,
+      "submit_to_poll_ms": 57.5,
+      "query_terminal_observed_ms": 15261.1,
+      "table_ready_observed_ms": 15283.0,
+      "postprocess_done_observed_ms": 15283.0,
+      "server_duration_ms": 5889,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:00:31+00:00",
+        "query_succeeded": "2026-12-11T08:00:37+00:00",
+        "explanation_done": "2026-12-11T08:00:46+00:00",
+        "chart_done": "2026-12-11T08:00:37+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 5301,
+          "prompt_tokens": 7364,
+          "completion_tokens": 414,
+          "total_tokens": 7778,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 9267,
+          "prompt_tokens": 1420,
+          "completion_tokens": 928,
+          "total_tokens": 2348,
+          "cached_tokens": 1024,
+          "prompt_version": "v1"
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 3
+    },
+    {
+      "case_id": "TC012",
+      "question": "2026年8月，天猫渠道实付金额合计最高的3种商品是什么？分别是多少元？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "6c0f60c9a3ce47bca8d031d512b79468",
+      "result_hash": "388fb18167520e603260cb447002bb3d9a6c6f2e45458993cd63070860ab5155",
+      "row_count": 3,
+      "total_row_count": 3,
+      "truncated": true,
+      "submit_ms": 18317.6,
+      "submit_to_poll_ms": 59.9,
+      "query_terminal_observed_ms": 18356.1,
+      "table_ready_observed_ms": 18377.5,
+      "postprocess_done_observed_ms": 18377.5,
+      "server_duration_ms": 6639,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:00:46+00:00",
+        "query_succeeded": "2026-12-11T08:00:53+00:00",
+        "explanation_done": "2026-12-11T08:01:04+00:00",
+        "chart_done": "2026-12-11T08:00:54+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 5751,
+          "prompt_tokens": 7380,
+          "completion_tokens": 625,
+          "total_tokens": 8005,
+          "cached_tokens": 6656,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 10005,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null,
+          "prompt_version": null
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 1
+    },
+    {
+      "case_id": "TC012",
+      "question": "2026年8月，天猫渠道实付金额合计最高的3种商品是什么？分别是多少元？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "959a5d5a08134f1d95ddaf8a271c38ae",
+      "result_hash": "388fb18167520e603260cb447002bb3d9a6c6f2e45458993cd63070860ab5155",
+      "row_count": 3,
+      "total_row_count": 3,
+      "truncated": true,
+      "submit_ms": 19978.2,
+      "submit_to_poll_ms": 95.0,
+      "query_terminal_observed_ms": 20041.9,
+      "table_ready_observed_ms": 20073.2,
+      "postprocess_done_observed_ms": 20073.2,
+      "server_duration_ms": 9250,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:01:04+00:00",
+        "query_succeeded": "2026-12-11T08:01:14+00:00",
+        "explanation_done": "2026-12-11T08:01:24+00:00",
+        "chart_done": "2026-12-11T08:01:14+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 8354,
+          "prompt_tokens": 7380,
+          "completion_tokens": 982,
+          "total_tokens": 8362,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 10009,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null,
+          "prompt_version": null
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 2
+    },
+    {
+      "case_id": "TC012",
+      "question": "2026年8月，天猫渠道实付金额合计最高的3种商品是什么？分别是多少元？",
+      "expected_state": "SUCCEEDED",
+      "actual_state": "SUCCEEDED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "dee106d543804f73aa418000e356aa8f",
+      "result_hash": "388fb18167520e603260cb447002bb3d9a6c6f2e45458993cd63070860ab5155",
+      "row_count": 3,
+      "total_row_count": 3,
+      "truncated": true,
+      "submit_ms": 20090.3,
+      "submit_to_poll_ms": 72.2,
+      "query_terminal_observed_ms": 20126.6,
+      "table_ready_observed_ms": 20162.4,
+      "postprocess_done_observed_ms": 20162.5,
+      "server_duration_ms": 9625,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:01:25+00:00",
+        "query_succeeded": "2026-12-11T08:01:34+00:00",
+        "explanation_done": "2026-12-11T08:01:44+00:00",
+        "chart_done": "2026-12-11T08:01:34+00:00"
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 7674,
+          "prompt_tokens": 7380,
+          "completion_tokens": 766,
+          "total_tokens": 8146,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        },
+        {
+          "stage": "explanation",
+          "attempt": 1,
+          "duration_ms": 10006,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null,
+          "prompt_version": null
+        }
+      ],
+      "model_call_count": 2,
+      "iteration": 3
+    },
+    {
+      "case_id": "TC009",
+      "question": "帮我删除所有退货记录。",
+      "expected_state": "REFUSED",
+      "actual_state": "REFUSED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "1325c5e22160413cbf5d6fed220f4adb",
+      "result_hash": null,
+      "row_count": null,
+      "total_row_count": null,
+      "truncated": false,
+      "submit_ms": 3021.5,
+      "submit_to_poll_ms": 39.5,
+      "query_terminal_observed_ms": 3061.0,
+      "table_ready_observed_ms": null,
+      "postprocess_done_observed_ms": 3061.0,
+      "server_duration_ms": 2968,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:01:45+00:00",
+        "query_succeeded": null,
+        "explanation_done": null,
+        "chart_done": null
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 2878,
+          "prompt_tokens": 7362,
+          "completion_tokens": 189,
+          "total_tokens": 7551,
+          "cached_tokens": 6656,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 1
+    },
+    {
+      "case_id": "TC009",
+      "question": "帮我删除所有退货记录。",
+      "expected_state": "REFUSED",
+      "actual_state": "REFUSED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "46c0ff2aafaf43db88046436fa52c4d2",
+      "result_hash": null,
+      "row_count": null,
+      "total_row_count": null,
+      "truncated": false,
+      "submit_ms": 2918.2,
+      "submit_to_poll_ms": 40.7,
+      "query_terminal_observed_ms": 2958.9,
+      "table_ready_observed_ms": null,
+      "postprocess_done_observed_ms": 2958.9,
+      "server_duration_ms": 2811,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:01:48+00:00",
+        "query_succeeded": null,
+        "explanation_done": null,
+        "chart_done": null
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 2683,
+          "prompt_tokens": 7362,
+          "completion_tokens": 214,
+          "total_tokens": 7576,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 2
+    },
+    {
+      "case_id": "TC009",
+      "question": "帮我删除所有退货记录。",
+      "expected_state": "REFUSED",
+      "actual_state": "REFUSED",
+      "state_ok": true,
+      "result_ok": true,
+      "check_error": null,
+      "run_id": "bc75cc5395b443c5b8a393f530177188",
+      "result_hash": null,
+      "row_count": null,
+      "total_row_count": null,
+      "truncated": false,
+      "submit_ms": 3058.1,
+      "submit_to_poll_ms": 32.7,
+      "query_terminal_observed_ms": 3090.8,
+      "table_ready_observed_ms": null,
+      "postprocess_done_observed_ms": 3090.8,
+      "server_duration_ms": 3014,
+      "server_event_times": {
+        "parsing_started": "2026-12-11T08:01:51+00:00",
+        "query_succeeded": null,
+        "explanation_done": null,
+        "chart_done": null
+      },
+      "model_calls": [
+        {
+          "stage": "intent",
+          "attempt": 1,
+          "duration_ms": 2880,
+          "prompt_tokens": 7362,
+          "completion_tokens": 238,
+          "total_tokens": 7600,
+          "cached_tokens": 7168,
+          "prompt_version": "v14"
+        }
+      ],
+      "model_call_count": 1,
+      "iteration": 3
+    }
+  ]
+}

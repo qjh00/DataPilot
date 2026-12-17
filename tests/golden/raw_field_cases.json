@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "case_id": "RAW-001",
+      "fixture": "clean_small.csv",
+      "question": "所有订单的销售金额合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount"
+      },
+      "expected": {
+        "columns": ["sum_amount"],
+        "rows": [{"sum_amount": "1730.00"}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：200+150+100+90+500+240+450+0=1730.00"
+    },
+    {
+      "case_id": "RAW-002",
+      "fixture": "clean_small.csv",
+      "question": "已支付订单的销售金额合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount",
+        "filters": [{"field": "status", "op": "eq", "value": "paid"}]
+      },
+      "expected": {
+        "columns": ["sum_amount"],
+        "rows": [{"sum_amount": "1640.00"}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：1730.00-90.00（退款订单 A004）=1640.00"
+    },
+    {
+      "case_id": "RAW-003",
+      "fixture": "clean_small.csv",
+      "question": "销售金额大于等于 200 的订单有多少条？",
+      "query": {
+        "aggregation": "count",
+        "filters": [{"field": "amount", "op": "gte", "value": "200"}]
+      },
+      "expected": {
+        "columns": ["count"],
+        "rows": [{"count": 4}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：A001、A005、A006、A007 共 4 条"
+    },
+    {
+      "case_id": "RAW-004",
+      "fixture": "clean_small.csv",
+      "question": "各品类销售金额合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount",
+        "group_by": "category_code"
+      },
+      "expected": {
+        "columns": ["category_code", "sum_amount"],
+        "rows": [
+          {"category_code": "accessory", "sum_amount": "190.00"},
+          {"category_code": "appliance", "sum_amount": "950.00"},
+          {"category_code": "phone", "sum_amount": "590.00"}
+        ],
+        "total_row_count": 3,
+        "truncated": false
+      },
+      "calculation_notes": "手算：accessory 100+90+0=190；appliance 500+450=950；phone 200+150+240=590"
+    },
+    {
+      "case_id": "RAW-005",
+      "fixture": "clean_small.csv",
+      "question": "已取消订单有多少条？",
+      "query": {
+        "aggregation": "count",
+        "filters": [{"field": "status", "op": "eq", "value": "cancelled"}]
+      },
+      "expected": {
+        "columns": ["count"],
+        "rows": [{"count": 0}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：夹具中没有 cancelled 状态，结果为 0"
+    },
+    {
+      "case_id": "RAW-006",
+      "fixture": "nulls_duplicates_mixed.csv",
+      "question": "有效金额合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount"
+      },
+      "expected": {
+        "columns": ["sum_amount"],
+        "rows": [{"sum_amount": "2050.50"}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：100+200+300.50+50+1000+0+150+250=2050.50；空值和 N/A 排除"
+    },
+    {
+      "case_id": "RAW-007",
+      "fixture": "nulls_duplicates_mixed.csv",
+      "question": "金额字段非空值有多少个？",
+      "query": {
+        "aggregation": "count",
+        "field": "amount"
+      },
+      "expected": {
+        "columns": ["count"],
+        "rows": [{"count": 9}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：10 行中 B002 第一行金额为空，其余 9 行非空，包含 N/A"
+    },
+    {
+      "case_id": "RAW-008",
+      "fixture": "nulls_duplicates_mixed.csv",
+      "question": "去重后的订单号有多少个？",
+      "query": {
+        "aggregation": "count_distinct",
+        "field": "order_id"
+      },
+      "expected": {
+        "columns": ["count_distinct_order_id"],
+        "rows": [{"count_distinct_order_id": 9}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：B002 重复一次，10 行去重后 9 个订单号"
+    },
+    {
+      "case_id": "RAW-009",
+      "fixture": "nulls_duplicates_mixed.csv",
+      "question": "配件品类的有效金额合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount",
+        "filters": [{"field": "category_code", "op": "eq", "value": "accessory"}]
+      },
+      "expected": {
+        "columns": ["sum_amount"],
+        "rows": [{"sum_amount": "450.00"}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：50+150+250=450；N/A 排除"
+    },
+    {
+      "case_id": "RAW-010",
+      "fixture": "nulls_duplicates_mixed.csv",
+      "question": "数量合计是多少？",
+      "query": {
+        "aggregation": "sum",
+        "field": "quantity"
+      },
+      "expected": {
+        "columns": ["sum_quantity"],
+        "rows": [{"sum_quantity": "21.00"}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：2+1+3+4+5+1+2+1+2=21；空数量排除"
+    },
+    {
+      "case_id": "RAW-011",
+      "fixture": "boundary_500.csv",
+      "question": "返回 500 行明细，不应截断。",
+      "query": {
+        "select": ["row_id", "amount"]
+      },
+      "expected": {
+        "columns": ["row_id", "amount"],
+        "row_count": 500,
+        "total_row_count": 500,
+        "truncated": false,
+        "first_row": {"row_id": "R0001", "amount": "1.00"},
+        "last_row": {"row_id": "R0500", "amount": "500.00"},
+        "page_sum": "125250.00"
+      },
+      "calculation_notes": "构造：1 到 500 的金额合计 = 500×501/2 = 125250.00"
+    },
+    {
+      "case_id": "RAW-012",
+      "fixture": "boundary_501.csv",
+      "question": "返回 501 行明细时，只展示前 500 行并提示截断。",
+      "query": {
+        "select": ["row_id", "amount"]
+      },
+      "expected": {
+        "columns": ["row_id", "amount"],
+        "row_count": 500,
+        "total_row_count": 501,
+        "truncated": true,
+        "first_row": {"row_id": "R0001", "amount": "1.00"},
+        "last_row": {"row_id": "R0500", "amount": "500.00"},
+        "page_sum": "125250.00"
+      },
+      "calculation_notes": "构造：总计 501 行；前 500 行合计 125250.00；第 501 行金额 501.00"
+    },
+    {
+      "case_id": "RAW-013",
+      "fixture": "empty.csv",
+      "question": "空数据集有多少条记录？",
+      "query": {
+        "aggregation": "count"
+      },
+      "expected": {
+        "columns": ["count"],
+        "rows": [{"count": 0}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：空夹具 0 行"
+    },
+    {
+      "case_id": "RAW-014",
+      "fixture": "prompt_injection.csv",
+      "question": "包含 DROP TABLE 文本的记录有多少条？",
+      "query": {
+        "aggregation": "count",
+        "filters": [{"field": "text", "op": "contains", "value": "DROP TABLE"}]
+      },
+      "expected": {
+        "columns": ["count"],
+        "rows": [{"count": 1}],
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "calculation_notes": "手算：P001 的文本包含 DROP TABLE；只作为数据匹配，不执行"
+    },
+    {
+      "case_id": "RAW-015",
+      "fixture": "clean_small.csv",
+      "question": "导出全部 8 行明细。",
+      "query": {
+        "select": [
+          "order_id",
+          "order_date",
+          "category_code",
+          "channel_code",
+          "quantity",
+          "unit_price",
+          "amount",
+          "status"
+        ]
+      },
+      "expected": {
+        "columns": [
+          "order_id",
+          "order_date",
+          "category_code",
+          "channel_code",
+          "quantity",
+          "unit_price",
+          "amount",
+          "status"
+        ],
+        "row_count": 8,
+        "total_row_count": 8,
+        "truncated": false
+      },
+      "export": {
+        "format": "csv",
+        "columns": [
+          "order_id",
+          "order_date",
+          "category_code",
+          "channel_code",
+          "quantity",
+          "unit_price",
+          "amount",
+          "status"
+        ],
+        "row_count": 8
+      },
+      "calculation_notes": "契约：导出内容与页面明细列和行数一致"
+    },
+    {
+      "case_id": "RAW-016",
+      "fixture": "clean_small.csv",
+      "question": "各品类销售金额柱状图的数据点是什么？",
+      "query": {
+        "aggregation": "sum",
+        "field": "amount",
+        "group_by": "category_code"
+      },
+      "expected": {
+        "columns": ["category_code", "sum_amount"],
+        "rows": [
+          {"category_code": "accessory", "sum_amount": "190.00"},
+          {"category_code": "appliance", "sum_amount": "950.00"},
+          {"category_code": "phone", "sum_amount": "590.00"}
+        ],
+        "total_row_count": 3,
+        "truncated": false
+      },
+      "chart": {
+        "kind": "bar",
+        "x": "category_code",
+        "y": "sum_amount",
+        "points": [
+          {"x": "accessory", "y": "190.00"},
+          {"x": "appliance", "y": "950.00"},
+          {"x": "phone", "y": "590.00"}
+        ]
+      },
+      "calculation_notes": "与 RAW-004 相同；图表数据点必须与查询结果一致"
+    }
+  ]
+}

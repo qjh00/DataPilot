@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-12-10T05:17:58Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 90,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v14",
+    "schema_version": "1.0",
+    "sha256": "05e5ec8a036ecff0307d82631d9175404b0a32b655c4a845038b838ed9ebb993",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 3,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 3,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 3,
+    "token_total": 19668,
+    "token_avg_per_case": 6556.0,
+    "elapsed_total_ms": 40272.0,
+    "elapsed_avg_ms": 13424.0
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 3,
+      "match": 3
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "M-027",
+      "category": "边界稳定",
+      "question": "下载2026年8月的订单明细。",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "rows",
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": null,
+        "dimensions": [],
+        "has_filters": false,
+        "time_range": {
+          "kind": "absolute",
+          "field_id": "field_order_date",
+          "start": "2026-08-01",
+          "end": "2026-08-31"
+        },
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 8499.4,
+      "usage": {
+        "prompt_tokens": 5223,
+        "completion_tokens": 749,
+        "total_tokens": 5972
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "dimensions": true,
+          "has_filters": true,
+          "time_range": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"rows\"\n    },\n    \"dimensions\": [],\n    \"time_range\": {\n      \"kind\": \"absolute\",\n      \"field_id\": \"order_date\",\n      \"start\": \"2026-08-0"
+    },
+    {
+      "case_id": "X-003",
+      "category": "跨数据集联合",
+      "question": "列出2026年1月1日的订单明细和对应的广告花费",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "rows",
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": null,
+        "dimensions": [
+          "field_order_id",
+          "field_ads_cost"
+        ],
+        "has_filters": false,
+        "time_range": {
+          "start": "2026-01-01",
+          "end": "2026-01-01"
+        },
+        "outcome_any": null,
+        "dataset_refs_min": [
+          "ds_ads"
+        ],
+        "relation_refs": [
+          "rel_order_ads"
+        ]
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 23998.5,
+      "usage": {
+        "prompt_tokens": 5460,
+        "completion_tokens": 2059,
+        "total_tokens": 7519
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "dimensions": true,
+          "has_filters": true,
+          "time_range": true,
+          "dataset_refs_min": true,
+          "relation_refs": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"rows\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"ds_orders.order_id\"\n      },\n      {\n        \"field_id\": \"ads_cost\"\n      }\n"
+    },
+    {
+      "case_id": "T-004",
+      "category": "多轮继承",
+      "question": "只看天猫的",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          {
+            "field_id": "field_channel"
+          }
+        ],
+        "has_filters": true,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 7774.1,
+      "usage": {
+        "prompt_tokens": 5421,
+        "completion_tokens": 756,
+        "total_tokens": 6177
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"channel_code\"\n     "
+    }
+  ]
+}

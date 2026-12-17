@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-11T08:35:35Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 90,
+    "max_output_tokens": 1500,
+    "enable_thinking": false
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v14",
+    "schema_version": "1.0",
+    "sha256": "05e5ec8a036ecff0307d82631d9175404b0a32b655c4a845038b838ed9ebb993",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 3,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 3,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 3,
+    "token_total": 16065,
+    "token_avg_per_case": 5355.0,
+    "elapsed_total_ms": 6624.5,
+    "elapsed_avg_ms": 2208.2
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 2,
+      "match": 2
+    },
+    "clarification": {
+      "total": 1,
+      "match": 1
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "M-001",
+      "category": "明确查询",
+      "question": "所有订单的销售金额合计是多少？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 2132.3,
+      "usage": {
+        "prompt_tokens": 5233,
+        "completion_tokens": 157,
+        "total_tokens": 5390,
+        "cached_tokens": 0
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [],\n    \"time_range\": null,\n    \"filters\": [],\n   "
+    },
+    {
+      "case_id": "M-006",
+      "category": "明确查询",
+      "question": "按销售金额从高到低，列出各渠道的销售金额合计，最多 10 个。",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          {
+            "field_id": "field_channel"
+          }
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 1962.2,
+      "usage": {
+        "prompt_tokens": 5141,
+        "completion_tokens": 203,
+        "total_tokens": 5344,
+        "cached_tokens": 0
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"channel_code\"\n     "
+    },
+    {
+      "case_id": "M-010",
+      "category": "缺失信息",
+      "question": "查一下订单。",
+      "expected": {
+        "outcome": "clarification",
+        "reason_code": null,
+        "measure_kind": null,
+        "field_id": null,
+        "aggregation": null,
+        "metric_id": null,
+        "dimensions": null,
+        "has_filters": null,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "clarification",
+      "status": "ok",
+      "elapsed_ms": 2530.0,
+      "usage": {
+        "prompt_tokens": 5106,
+        "completion_tokens": 225,
+        "total_tokens": 5331,
+        "cached_tokens": 0
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "clar_questions_answerable": true
+        },
+        "raw_expected_outcome": "clarification",
+        "raw_actual_outcome": "clarification",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"clarification\",\n  \"analysis\": null,\n  \"clarification\": {\n    \"schema_version\": \"1.0\",\n    \"missing\": [\n      \"metric\",\n      \"time_range\"\n    ],\n    \"questions\": [\n      {\n        \"question_id\": \"q1\",\n        \"text\": \"您希望查看订单的什么信息？\",\n        \"kind\": \"single"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "generated_at": "2026-12-05T11:33:45Z",
+  "total_packages": 47,
+  "high_risk_count": 0,
+  "unknown_count": 45,
+  "packages": [
+    {
+      "package": "defusedxml-0.7.1",
+      "license": "PSF-2.0",
+      "risk": "LOW"
+    },
+    {
+      "package": "sniffio-1.3.1",
+      "license": "Apache-2.0",
+      "risk": "LOW"
+    },
+    {
+      "package": "annotated_doc-0.0.7",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "annotated_types-0.8.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "anyio-4.16.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "click-8.5.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "colorama-0.4.6",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "contourpy-1.4.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "cycler-0.12.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "datapilot-0.1.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "et_xmlfile-2.0.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "fastapi-0.165.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "fonttools-4.69.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "h11-0.16.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "httpcore2-2.17.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "httpx2-2.17.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "idna-3.20",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "iniconfig-2.3.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "jiter-0.19.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "kiwisolver-1.5.1",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "matplotlib-3.11.2",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "numpy-2.5.5",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "openai-3.63.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "openpyxl-3.1.5",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "opentelemetry_api-1.45.3",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "packaging-26.4",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pandas-3.1.2",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pillow-13.0.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pluggy-1.7.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pydantic-2.14.4",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pydantic_core-2.50.5",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pydantic_settings-2.16.4",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pygments-2.21.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pyparsing-3.3.3",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pytest-9.2.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "python_dateutil-4.0.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "python_dotenv-1.2.4",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "python_multipart-0.0.34",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "pyyaml-6.0.4",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "sqlalchemy-2.1.9",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "sqlglot-30.37.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "starlette-1.10.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "truststore-0.10.5",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "typing_extensions-4.16.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "typing_inspection-0.4.5",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "tzdata-2026.6",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    },
+    {
+      "package": "uvicorn-0.55.0",
+      "license": "UNKNOWN",
+      "risk": "UNKNOWN"
+    }
+  ]
+}

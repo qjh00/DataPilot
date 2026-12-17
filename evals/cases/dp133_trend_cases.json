@@ -1,0 +1,119 @@
+{
+  "schema_version": "dp133-trend-v1",
+  "created_at": "2026-12-13",
+  "data": {
+    "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+    "date_source": "交易日期",
+    "default_measure_source": "商品净销售额(元)",
+    "known_row_count": 10000,
+    "known_measure_total": 1764498.46,
+    "natural_week": "Monday through Sunday; key is Monday ISO date",
+    "natural_quarter": "calendar quarter Q1-Q4",
+    "relative_range_semantics": "inclusive lower bound: dataset maximum date minus N days or calendar months, matching the documented query semantics under test"
+  },
+  "cases": [
+    {
+      "id": "TR-M01",
+      "reference_golden_id": "S-001",
+      "grain": "month",
+      "question": "按月查看销售额的变化趋势",
+      "measure_source": "商品净销售额(元)",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "month", "ordered": true, "unfiltered_group_count": 15}
+    },
+    {
+      "id": "TR-M02",
+      "grain": "month",
+      "question": "每月的商品净销售额分别是多少？",
+      "measure_source": "商品净销售额(元)",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "month", "ordered": true, "unfiltered_group_count": 15}
+    },
+    {
+      "id": "TR-M03",
+      "grain": "month",
+      "question": "只看天猫，按月查看商品净销售额",
+      "measure_source": "商品净销售额(元)",
+      "filter": {"source": "渠道", "op": "eq", "value": "天猫"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "month", "ordered": true}
+    },
+    {
+      "id": "TR-M04",
+      "grain": "month",
+      "question": "最近30天的商品净销售额，按月汇总",
+      "measure_source": "商品净销售额(元)",
+      "relative_range": {"value": 30, "unit": "day"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_time_range": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "month", "ordered": true, "range_must_not_replace_grain": true}
+    },
+    {
+      "id": "TR-W01",
+      "grain": "week",
+      "question": "按周查看商品净销售额的变化趋势",
+      "measure_source": "商品净销售额(元)",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "week", "ordered": true, "unfiltered_group_count": 64}
+    },
+    {
+      "id": "TR-W02",
+      "grain": "week",
+      "question": "每周的销售数量合计是多少？",
+      "measure_source": "数量",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "week", "ordered": true}
+    },
+    {
+      "id": "TR-W03",
+      "grain": "week",
+      "question": "只看京东，按周查看商品净销售额",
+      "measure_source": "商品净销售额(元)",
+      "filter": {"source": "渠道", "op": "eq", "value": "京东"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "week", "ordered": true}
+    },
+    {
+      "id": "TR-W04",
+      "grain": "week",
+      "question": "最近7天的商品净销售额，按周汇总",
+      "measure_source": "商品净销售额(元)",
+      "relative_range": {"value": 7, "unit": "day"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_time_range": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "week", "ordered": true, "range_must_not_replace_grain": true}
+    },
+    {
+      "id": "TR-Q01",
+      "grain": "quarter",
+      "question": "按季度查看商品净销售额的变化趋势",
+      "measure_source": "商品净销售额(元)",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "quarter", "ordered": true, "unfiltered_group_count": 6}
+    },
+    {
+      "id": "TR-Q02",
+      "grain": "quarter",
+      "question": "每季度的商品净销售额分别是多少？",
+      "measure_source": "商品净销售额(元)",
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_filters": false},
+      "expected_probe": {"date_source": "交易日期", "grain": "quarter", "ordered": true, "unfiltered_group_count": 6}
+    },
+    {
+      "id": "TR-Q03",
+      "grain": "quarter",
+      "question": "2026年各季度的商品净销售额是多少？",
+      "measure_source": "商品净销售额(元)",
+      "absolute_range": {"start": "2026-01-01", "end": "2026-12-31"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_time_range": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "quarter", "ordered": true, "expected_keys": ["2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4"]}
+    },
+    {
+      "id": "TR-Q04",
+      "grain": "quarter",
+      "question": "最近3个月的商品净销售额，按季度汇总",
+      "measure_source": "商品净销售额(元)",
+      "relative_range": {"value": 3, "unit": "month"},
+      "expected_basic": {"outcome": "analysis", "aggregation": "sum", "has_time_range": true},
+      "expected_probe": {"date_source": "交易日期", "grain": "quarter", "ordered": true, "range_must_not_replace_grain": true}
+    }
+  ]
+}

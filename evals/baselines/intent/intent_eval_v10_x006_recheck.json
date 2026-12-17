@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-09T03:36:26Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 60,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v10",
+    "schema_version": "1.0",
+    "sha256": "b104087ffe537858278062e17c0f1df16e22fad1d38a4c70853c8ffb490cb6bd",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 1,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 1,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 1,
+    "token_total": 6593,
+    "token_avg_per_case": 6593.0,
+    "elapsed_total_ms": 28352.7,
+    "elapsed_avg_ms": 28352.7
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 1,
+      "match": 1
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "X-006",
+      "category": "跨数据集联合",
+      "question": "广告花费最多的前3个订单分别花了多少，销售金额是多少？",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_ads_cost",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          "field_order_id",
+          "field_amount"
+        ],
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": [
+          "ds_ads"
+        ],
+        "relation_refs": [
+          "rel_order_ads"
+        ]
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 28352.7,
+      "usage": {
+        "prompt_tokens": 4269,
+        "completion_tokens": 2324,
+        "total_tokens": 6593
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true,
+          "dataset_refs_min": true,
+          "relation_refs": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_ads_cost\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_order"
+    }
+  ]
+}

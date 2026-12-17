@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-09T19:09:22Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 90,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v12",
+    "schema_version": "1.0",
+    "sha256": "70b2e732737032448ee4ca44d1458fd04f8fe81f54284457e386cd5f959232d9",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 1,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 1,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 1,
+    "token_total": 5699,
+    "token_avg_per_case": 5699.0,
+    "elapsed_total_ms": 9378.8,
+    "elapsed_avg_ms": 9378.8
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 1,
+      "match": 1
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "T-004",
+      "category": "多轮继承",
+      "question": "只看天猫的",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": [
+          {
+            "field_id": "field_channel"
+          }
+        ],
+        "has_filters": true,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 9378.8,
+      "usage": {
+        "prompt_tokens": 4870,
+        "completion_tokens": 829,
+        "total_tokens": 5699
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "dimensions": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_channel"
+    }
+  ]
+}

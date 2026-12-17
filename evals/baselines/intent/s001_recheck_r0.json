@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-10T21:15:01Z",
+  "environment": {
+    "provider": "dashscope",
+    "model_id": "qwen3.8-flash",
+    "temperature": 0,
+    "timeout_seconds": 90,
+    "max_output_tokens": 1500
+  },
+  "prompt": {
+    "prompt_id": "intent.parse_intent",
+    "version": "v14",
+    "schema_version": "1.0",
+    "sha256": "05e5ec8a036ecff0307d82631d9175404b0a32b655c4a845038b838ed9ebb993",
+    "model_family": "qwen"
+  },
+  "dataset": {
+    "test_set": "tests/golden/model_cases.json",
+    "test_set_version": "1.0",
+    "total_cases": 1,
+    "source": "synthetic catalogs - independent from training & tuning data",
+    "mode": "realtime"
+  },
+  "metrics": {
+    "overall_match_rate": 1.0,
+    "match_count": 1,
+    "struct_failure_count": 0,
+    "error_count": 0,
+    "ok_count": 1,
+    "token_total": 6125,
+    "token_avg_per_case": 6125.0,
+    "elapsed_total_ms": 8766.1,
+    "elapsed_avg_ms": 8766.1
+  },
+  "outcome_breakdown": {
+    "analysis": {
+      "total": 1,
+      "match": 1
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "S-001",
+      "category": "明确查询",
+      "question": "按月查看销售额的变化趋势",
+      "expected": {
+        "outcome": "analysis",
+        "reason_code": null,
+        "measure_kind": "field",
+        "field_id": "field_sales",
+        "aggregation": "sum",
+        "metric_id": null,
+        "dimensions": null,
+        "has_filters": false,
+        "time_range": null,
+        "outcome_any": null,
+        "dataset_refs_min": null,
+        "relation_refs": null
+      },
+      "actual_outcome": "analysis",
+      "status": "ok",
+      "elapsed_ms": 8766.1,
+      "usage": {
+        "prompt_tokens": 5183,
+        "completion_tokens": 942,
+        "total_tokens": 6125
+      },
+      "eval": {
+        "outcome_match": true,
+        "field_checks": {
+          "measure_kind": true,
+          "field_id": true,
+          "aggregation": true,
+          "has_filters": true
+        },
+        "raw_expected_outcome": "analysis",
+        "raw_actual_outcome": "analysis",
+        "analysis_detail_match": true,
+        "overall_match": true
+      },
+      "error": null,
+      "raw_text_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_suggest\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"销售额\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"交易日期\"\n      }\n    ],\n"
+    }
+  ]
+}

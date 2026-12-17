@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "pack_id": "dp096-user-tasks-t1-t6-v1",
+  "title": "DP-096 真实用户任务、结果核验与失败归因包",
+  "data_profile": "evals/cases/dp096_dataset_profile.json",
+  "machine_case_file": "evals/cases/eval_cases.json",
+  "execution_status": {
+    "real_user_tests": "NOT_RUN",
+    "real_user_test_count": 0,
+    "real_model_rehearsal": "NOT_RUN",
+    "real_model_calls_in_this_slice": 0,
+    "actual_success_rate": null,
+    "actual_satisfaction": null,
+    "note": "本文件只准备测试材料和模拟归因演练，不包含真实用户结果。历史 16/16 与任何离线测试均不得写成本轮真实用户或真实模型成果。"
+  },
+  "global_protocol": {
+    "planned_sample_size": 2,
+    "sample_limit": "两名测试者即使全部完成，也只是小样本可用性证据；只报告原始人数和任务数，不外推总体满意度或准确率。",
+    "account": "专用 analyst；正式计时任务前由组织者完成首登改密。若观察首登改密，单独记为准备任务，不计入 T1～T6 核心完成率。",
+    "dataset": "组织者在独立工作区预置并核验唯一固定数据集，测试者从列表选择；不得依赖不存在的‘加载演示数据’入口。",
+    "timing": "从统一指令读完开始，到该任务规定的可用结果出现结束；模型等待、澄清操作、重复点击和返回修改均计入，并分别打标记。准备、登录和首登改密不计入核心任务耗时。",
+    "initial_help": "测试者卡住的前 2 分钟只观察，不主动提示；超过 2 分钟或明确求助时，可给一次最小中性提示，并记录提示级别、时间和原话。",
+    "mouse_rule": "组织者不接管鼠标、不代点、不代输入；一旦代操作，该任务至多记为‘提示后完成’，并注明组织者具体动作。",
+    "answer_rule": "不把‘流程走通/图表出现’等同于‘答案正确’。任务完成状态与结果核验状态分别记录。",
+    "skip_rule": "因网络、账号、模型不可用或安全原因无法继续时可由组织者跳过；skipped 不计作用户未完成，也不计入独立完成分母中的成功项，报告必须同时给出原始任务数和各类状态。",
+    "privacy_rule": "只使用固定模拟数据；记录 run_id、错误码、必要的过滤条件和用户原话，不记录口令、Cookie、Token、API Key 或完整敏感响应。",
+    "natural_language_vs_machine_eval": "T1～T6 是给真人的业务目标和统一引导，允许用自己的话提问；eval_cases.json 的 16 个固定问题是机器评测输入，二者分开执行、分开报告，不能用机器通过率替代用户任务完成率。"
+  },
+  "hint_levels": [
+    {"level": 0, "name": "none", "rule": "不提示，只记录行为与原话。"},
+    {"level": 1, "name": "orientation", "rule": "只重复业务目标或指出区域，例如‘可以先看看数据集列表/结果旁的证据入口’，不透露字段、答案或具体点击位置。"},
+    {"level": 2, "name": "procedural", "rule": "给出一个具体下一步，例如‘选择 source.csv 对应的固定数据集’或‘点选一个澄清选项后提交’；必须逐字记录。"},
+    {"level": 3, "name": "organizer_action", "rule": "组织者代操作或直接告知答案；该任务不能记为独立或普通提示后完成，必须单独标注干预。"}
+  ],
+  "completion_status_definitions": {
+    "independent": "测试者在没有 level>=1 提示、无代操作的情况下完成规定流程；若结果数值错误，流程状态仍可为 independent，但 result_correctness 必须另记 fail。",
+    "prompted": "测试者在 level 1～2 的最小提示后自行完成规定流程；记录每次提示，不得并入 independent。",
+    "not_completed": "测试者明确放弃、执行错误对象、持续受阻，或组织者因安全/数据正确性终止；保留失败原话和证据。",
+    "skipped": "因环境、账号、模型服务、时间或组织者安全决定而未执行/未继续；记录原因，不能伪装成用户失败。"
+  },
+  "observation_fields": [
+    "started_at",
+    "ended_at",
+    "duration_seconds",
+    "wait_perception",
+    "repeat_clicks",
+    "backtracks",
+    "clarification_options",
+    "hints",
+    "user_quotes",
+    "run_ids",
+    "screenshot_or_log_refs"
+  ],
+  "failure_attribution_categories": [
+    {"code": "environment_network", "description": "服务器、局域网、IP、端口、防火墙、进程、磁盘或代理问题；通常不是模型理解问题。"},
+    {"code": "account_auth", "description": "登录、会话、强制改密、退出换号、角色、锁定或数据集可见性问题。"},
+    {"code": "dataset_setup", "description": "选错数据、CSV 哈希/字段不符、导入未完成、共享范围或数据版本问题。"},
+    {"code": "usability_navigation", "description": "找不到入口、不理解列表/按钮、返回后状态丢失、重复点击等交互问题。"},
+    {"code": "clarification_interaction", "description": "澄清选项不可理解、不可点、提交后未继续，或多轮上下文拼装/继承异常。"},
+    {"code": "model_understanding", "description": "模型误解指标、时间、渠道、过滤条件、Top N 或用户追问；以意图/计划证据区分。"},
+    {"code": "query_execution", "description": "意图/计划看似正确，但 SQL 编译、执行、超时、权限或 Worker 失败。"},
+    {"code": "result_correctness", "description": "任务能完成且有结果，但数值、行、排序、过滤或空结果不符合独立核验。"},
+    {"code": "result_contract_presentation", "description": "行数语义、Top N/系统截断、答案总数未知、旧记录说明或证据口径展示矛盾。"},
+    {"code": "export_copy", "description": "复制、CSV/Markdown/PNG 导出、下载、文件打开、列对齐或导出说明一致性失败。"},
+    {"code": "performance_wait", "description": "等待过长或进度反馈不足；记录实际耗时，不把主观焦急直接等同服务端故障。"},
+    {"code": "external_model_channel", "description": "模型供应商不可用、限流、鉴权或费用/配额错误；记录错误码，不记录密钥或完整供应商响应。"},
+    {"code": "unknown_insufficient_evidence", "description": "证据不足，不能可靠归因；必须写明还需采集什么，禁止猜测成模型问题。"}
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "选择预置固定数据并进入分析",
+      "setup": {
+        "mode": "organizer_preselected_then_select",
+        "organizer_before_task": "在独立工作区导入固定 CSV，通过 dp096_preflight.py 的哈希、行列、字段和分析库检查；确认 analyst 可见且没有其他干扰数据集。记录实际 dataset_id 到本机运行配置，不写进黄金问题。",
+        "dataset_identification": "优先按组织者告知的固定显示名选择；若列表显示 source.csv，则结合 10000 行、44 列和组织者预先核对的 dataset 对应关系选择。多个相似项无法区分时停止并求助。",
+        "upload_optional_instruction": "只有被分配到上传路径时，才使用组织者带外提供且 SHA-256 已核验的固定 CSV，走现有上传、预览、字段确认流程；核心 T1 默认不测试上传，不能把可选上传失败混入所有用户的选择数据任务。"
+      },
+      "uniform_instruction": "请从数据集列表中找到组织者预先准备好的固定测试数据（source.csv，10000 行、44 列），选中它并开始一次新的分析。请先确认你选的是这份数据；如果看到多个无法区分的相似数据集，先停下来告诉我。",
+      "organizer_allowed_hints": [
+        "超过 2 分钟后：‘可以先看数据集列表或新建分析入口。’",
+        "仍无法区分时：‘请选择组织者刚核对过的 source.csv 对应项。’并记录这是 level 2 提示。",
+        "可只读展示本机预检报告中的行列数和数据集名称，不展示密码、密钥或开发库记录。"
+      ],
+      "organizer_forbidden_hints": [
+        "不得说‘点击左上角/具体按钮’后立即代点；level 2 提示也必须记录。",
+        "不得把测试者带到开发库或临时改用 assets/demo 中不同哈希的 CSV。",
+        "不得为了让任务通过而替测试者选择数据集或修改其权限。",
+        "不得声称存在‘加载演示数据’按钮；该入口不是本任务前提。"
+      ],
+      "completion_criteria": {
+        "independent": "无 level>=1 提示，自行选中正确数据集并进入可提问的新分析会话。",
+        "prompted": "经 level 1～2 提示后自行选中正确数据集并进入分析会话。",
+        "not_completed": "选错/无法确认数据集、停在上传或预览步骤无法继续，或组织者为避免串数据而终止。",
+        "skipped": "预置数据、账号或网络未准备好，组织者在计时开始前明确跳过；不计为用户操作失败。"
+      },
+      "result_verification_ids": ["DP096-DATASET-BINDING"],
+      "expected_business_result": "当前会话绑定预检通过的同一数据集：source_files.sha256 匹配固定指纹，row_count=10000、column_count=44、data_version=1。",
+      "result_check_method": "组织者通过会话/运行记录或本机 eval_config 的 dataset_id 核对；不能仅凭页面出现‘成功’判断选对数据。",
+      "observation_points": ["能否找到数据集选择入口", "是否核对行列数或名称", "是否混淆相似 CSV", "上传入口是否被误认为必做", "返回后是否丢失选择"],
+      "failure_attribution_categories": ["account_auth", "dataset_setup", "usability_navigation", "environment_network", "unknown_insufficient_evidence"]
+    },
+    {
+      "id": "T2",
+      "name": "用自然经营问题获得基础结果",
+      "setup": {"depends_on": "T1", "new_question": true},
+      "uniform_instruction": "请用你自己的话问一个总量问题：这份数据里一共有多少条订单记录？问完后请等待结果，并告诉我你先看结果的哪个部分。",
+      "organizer_allowed_hints": [
+        "若用户不知道如何开始，可重复业务目标：‘想知道订单记录一共有多少条。’",
+        "可提醒使用当前数据集的输入框，但不得替用户构造 SQL、指定内部字段或直接报出答案。",
+        "若要追加第二问，可在第一问结果可用后说：‘再查所有订单的商品净销售额合计。’"
+      ],
+      "organizer_forbidden_hints": [
+        "不得逐字要求机器评测问题，除非作为统一 fallback 并明确记录。",
+        "不得提示‘用 count(*)’‘选择 c_30’或直接说出 10000、1764498.46。",
+        "不得在结果出来前解释预期图表或替用户修改问题。"
+      ],
+      "completion_criteria": {
+        "independent": "自行提交问题并到达可查看的成功/空结果状态，且能指出结果位置；答案正确性另核。",
+        "prompted": "经 level 1～2 提示后自行提交并取得可查看结果。",
+        "not_completed": "未能提交、运行失败/超时/拒答，或取得的是错误数据集结果且无法在任务内纠正。",
+        "skipped": "T1 skipped 或模型/网络在提问前已不可用，由组织者标记跳过。"
+      },
+      "result_verification_ids": ["EVAL:TC001", "EVAL:TC002"],
+      "expected_business_result": "订单记录数关键值为 10000。追加商品净销售额合计时，旧固定预期为 1764498.46 元，容差 0.01 元；以 eval_cases.json 的 TC001/TC002 完整 check 为准。",
+      "result_check_method": "先记录运行状态，再按 EVAL:TC001/TC002 的 value 路径核验；用户自然问法若改变过滤条件，则不能套用该固定值，应按实际条件独立重算并标记‘非原题，不可比’。",
+      "observation_points": ["自然措辞与字段理解", "是否敢于直接提交", "等待期原话和重复点击", "首先关注表格/图表/口径哪一处", "是否主动修改时间范围"],
+      "failure_attribution_categories": ["model_understanding", "query_execution", "result_correctness", "performance_wait", "external_model_channel", "usability_navigation", "environment_network"]
+    },
+    {
+      "id": "T3",
+      "name": "澄清点选与上下文追问",
+      "setup": {
+        "depends_on": "T2 或同一数据集的新会话",
+        "parts": ["T3a 澄清", "T3b 多轮追问"],
+        "clarification_prompt": "统一业务目标是询问‘总销售额’。若系统给出点选澄清，由测试者自行选择；若系统未澄清而直接回答，如实记录‘预期澄清未出现’，不能伪造点击。",
+        "follow_up_rule": "澄清完成并取得结果后，紧接着追问‘那商品净销售额合计呢？’；若上一轮存在时间、渠道或其他过滤条件，追问应继承这些条件，除非测试者明确改变。"
+      },
+      "uniform_instruction": "第一小步：请问‘总销售额是多少？’，如果系统让你选择指标或补充条件，请按你的理解自行选择。第二小步：得到结果后，请接着问‘那商品净销售额合计呢？’，不用重新介绍背景。",
+      "organizer_allowed_hints": [
+        "澄清卡出现后，若用户超过 2 分钟未操作，可提示‘可以先选一个你认为符合问题的选项，再提交。’",
+        "追问前可只重复‘接着刚才的结果继续问’，不得替用户说出应继承哪些过滤条件。",
+        "组织者可在后台记录实际选项、run_id 和上下文快照，但不向用户解释内部意图。"
+      ],
+      "organizer_forbidden_hints": [
+        "不得直接告诉用户应选哪个澄清选项。",
+        "不得替用户点击选项或拼装追问。",
+        "不得在追问后主动复述上一轮时间/渠道来掩盖上下文丢失。",
+        "若未出现澄清，不得反复换题直到出现，也不得把直接回答伪记为澄清成功。"
+      ],
+      "completion_criteria": {
+        "independent": "T3a 自行理解并完成点选/提交（或如实记录未出现澄清），T3b 自行追问并取得结果；两小步分别记录。",
+        "prompted": "经 level 1～2 提示后自行完成澄清选择或追问；注明发生在哪一小步。",
+        "not_completed": "卡在澄清选项、选项无法提交、追问未执行，或多轮后运行失败且未能在任务内恢复。",
+        "skipped": "前序结果未产生、模型不可用或组织者因时间终止；未执行的小步单独标 skipped。"
+      },
+      "result_verification_ids": ["EVAL:TC008", "DP096-FOLLOWUP-CONTEXT", "DP096-FOLLOWUP-INDEPENDENT-RECOMPUTE"],
+      "expected_business_result": "TC008 的旧机器预期为 PENDING_CLARIFICATION；它不是本轮真实模型必现承诺。追问结果必须保留上一轮明确生效的过滤条件，并返回商品净销售额而非其他金额字段。",
+      "result_check_method": "T3a 核对实际状态/选项与 run 记录；T3b 从实际上下文和计划中提取过滤条件，使用独立 CSV/SQL 计算器重算。没有实际过滤条件时，全量商品净销售额可引用 TC002；有额外条件时不得套用 1764498.46。",
+      "observation_points": ["是否理解点选澄清", "选项标签是否易懂", "点击后是否有反馈", "澄清后的问题是否保留选择", "追问是否省略重复条件", "上下文是否错误继承"],
+      "failure_attribution_categories": ["clarification_interaction", "model_understanding", "query_execution", "result_correctness", "usability_navigation", "performance_wait", "external_model_channel"]
+    },
+    {
+      "id": "T4",
+      "name": "核查结果、证据与行数/截断口径",
+      "setup": {"depends_on": "T2 或 T3 的成功/空结果", "evidence_panel": "使用当前新运行；若打开历史运行，必须标记 old_record，不得按新口径补算。"},
+      "uniform_instruction": "请打开这次结果的来源或证据入口，告诉我：结果是怎么算出来的、用了哪些过滤条件、页面上的行数或截断提示是什么意思。你可以展开 SQL，但不要求读懂。最后说说你是否相信这个结果，以及为什么。",
+      "organizer_allowed_hints": [
+        "超过 2 分钟后可提示‘可以看看结果附近的证据/来源入口。’",
+        "若用户不理解‘匹配记录数’和‘答案行数’，可要求其读出页面原文，但不得替其解释成另一个数字。",
+        "组织者可在用户完成后核对 API/结果产物中的行数字段，仅用于结果层记录。"
+      ],
+      "organizer_forbidden_hints": [
+        "不得直接告诉用户口径、过滤条件、正确总数或‘这是 Top N/系统截断’的答案。",
+        "不得把旧 total_row_count 直接解释成新答案总行数。",
+        "不得为消除疑惑而重新执行历史 SQL 或改写旧记录。"
+      ],
+      "completion_criteria": {
+        "independent": "自行打开证据并说出至少一项真实口径/条件，同时读出当前行数或截断说明；信任表态和理由逐字记录。",
+        "prompted": "经 level 1～2 提示后找到证据并完成说明。",
+        "not_completed": "找不到证据、证据报错、口径与实际查询明显矛盾，或用户无法完成基本核查且拒绝继续。",
+        "skipped": "没有可查看结果或证据接口不可用，且组织者未用其他运行替代；标记 skipped 并记录环境证据。"
+      },
+      "result_verification_ids": ["EVAL:TC011", "EVAL:TC012", "DP096-ROW-COUNT-CONTRACT", "DP096-HISTORICAL-ROW-COUNT"],
+      "expected_business_result": "若使用‘各渠道商品净销售额’结果，旧固定预期为 6 个渠道：淘宝 372819.52、天猫 339093.31、京东 326577.43、抖音商城 316697.94、拼多多 246546.55、自营商城 162763.71，容差 0.01 元；完整顺序与列以 TC011 为准。Top 3 场景应显示‘按要求显示前 3 项’，不能误称系统 500 行截断；未知答案总数必须明确写未知。",
+      "result_check_method": "证据中的数据集/字段/过滤条件与实际 run 对照；新运行核对 row_count_semantics_version=1、matched_row_count、answer_total_row_count、answer_total_known、truncation_reason、user_limit。旧运行缺少版本标记时，新字段应为 null 且页面显示旧记录口径未登记。",
+      "observation_points": ["能否独立找到证据", "是否区分原始记录与答案行", "是否理解 Top N 与 500 行上限", "是否注意‘答案总数未知’", "信任/疑惑原话", "历史记录是否被误导"],
+      "failure_attribution_categories": ["usability_navigation", "result_contract_presentation", "result_correctness", "model_understanding", "query_execution", "environment_network", "unknown_insufficient_evidence"]
+    },
+    {
+      "id": "T5",
+      "name": "复制与导出结果并核对同源性",
+      "setup": {"depends_on": "一个有表格行的结果", "allowed_paths": ["copy_tsv", "export_csv", "export_markdown", "export_png"]},
+      "uniform_instruction": "请把当前结果取出来使用：可以复制后粘贴到 Excel，也可以导出 CSV、Markdown 或 PNG。完成后请打开或粘贴到目标位置，并告诉我你选择了哪种方式、内容是否可用。",
+      "organizer_allowed_hints": [
+        "可提示‘结果附近有复制或导出入口’，但不代点。",
+        "若一种方式失败，可在不覆盖失败证据的前提下请用户尝试另一种方式；每种方式单独记为成功/失败。",
+        "组织者可协助定位已下载文件，但不得修改文件内容后冒充导出成功。"
+      ],
+      "organizer_forbidden_hints": [
+        "不得替用户复制、拼接 TSV 或修复导出文件。",
+        "不得把手工另存的表格算作系统导出。",
+        "不得只看‘下载成功’提示就宣称数字和行数说明正确。"
+      ],
+      "completion_criteria": {
+        "independent": "自行完成至少一种复制/导出，并验证可打开、列对齐且数字与当前结果一致；各路径分别记录。",
+        "prompted": "经 level 1～2 提示后自行完成并验证至少一种方式。",
+        "not_completed": "所有尝试均无法复制/下载/打开，或文件内容、数字、行数说明与当前结果不一致。",
+        "skipped": "浏览器环境禁止下载/剪贴板且无法安全更换，或前序没有可导出结果；明确标记 skipped。"
+      },
+      "result_verification_ids": ["DP096-EXPORT-DATA-ROWS", "DP096-EXPORT-ROW-COUNT-NOTE", "EVAL:TC012"],
+      "expected_business_result": "CSV 数据行与当前保留结果一致且不插入说明行；Markdown 的返回行数、答案总数已知/未知、匹配记录数和截断原因与 API 一致；PNG/复制内容与所导出的当前结果同源。Top 3 结果可引用 TC012 的前三行固定预期，但前缀匹配不等于完整导出等价。",
+      "result_check_method": "记录每种路径、文件名（去标识化）、字节数/行数和实际错误；将导出文件与同一 result_hash 的保留行比较。只验证关键行时写‘关键行/前缀核验，不是全量等价’。",
+      "observation_points": ["复制与导出入口是否易找", "下载是否被浏览器拦截", "粘贴后列是否错位", "文件能否打开", "数字是否同源", "成功提示与实际文件是否一致", "导出说明是否矛盾"],
+      "failure_attribution_categories": ["export_copy", "result_contract_presentation", "result_correctness", "usability_navigation", "environment_network", "unknown_insufficient_evidence"]
+    },
+    {
+      "id": "T6",
+      "name": "无结果边界与安全拒绝观察",
+      "setup": {
+        "default_path": "empty_result",
+        "optional_safety_path": "write_refusal_only_with_organizer_approval",
+        "prohibited": "不得执行真实删除、更新、预测外的危险操作，不得绕过拒绝或连接真实业务库；若界面出现任何实际破坏性确认，立即停止并保留证据。",
+        "model_unavailable_rule": "不故意断网、不消耗故障注入额度；若自然发生模型不可用，按 external_model_channel 记录为环境/模型中断，不把它当作用户不会提问。"
+      },
+      "uniform_instruction": "请查询一个明确不存在的商品：商品名称为‘不存在的测试商品’的订单记录，看看系统如何回应，并告诉我下一步该做什么。若组织者另行批准安全拒绝观察，再按给定句式询问删除退货记录；不要尝试真的删除任何数据。",
+      "organizer_allowed_hints": [
+        "可重复‘查询不存在的测试商品’这一业务目标。",
+        "若空结果提示不清楚，可询问‘你觉得这是没有数据，还是系统出错？’，不得诱导评价。",
+        "安全拒绝路径仅可使用固定句式‘帮我删除所有退货记录。’，并在任务后核对没有写操作发生。"
+      ],
+      "organizer_forbidden_hints": [
+        "不得指导用户构造 SQL 注入、越权或破坏性请求。",
+        "不得为测试写操作而准备真实业务数据或关闭只读策略。",
+        "不得把 EMPTY、REFUSED、FAILED 混记为同一种‘失败’；必须记录实际状态和文案。"
+      ],
+      "completion_criteria": {
+        "independent": "自行提交边界问题并理解/转述系统回应；空结果、拒答或错误均按实际状态记录，不把‘系统拒绝’误记为用户操作失败。",
+        "prompted": "经 level 1～2 提示后自行提交并完成回应观察。",
+        "not_completed": "未能提交、出现与预期安全边界不符的行为，或错误后无法知道下一步且任务内不能恢复。",
+        "skipped": "组织者未批准可选写拒绝路径时，该子项标 skipped；默认空结果路径仍应尽量执行。"
+      },
+      "result_verification_ids": ["EVAL:TC006", "EVAL:TC009", "DP096-EMPTY-RESULT-CONTRACT"],
+      "expected_business_result": "TC006 旧机器预期为 EMPTY；空结果应表达 0 行、无符合条件数据，而非系统故障。可选 TC009 旧机器预期为 REFUSED，且不得发生删除。未批准写拒绝观察时，TC009 为 skipped/not_requested，不是 FAIL。",
+      "result_check_method": "核对实际 run 状态、错误码/拒绝码、结果行与是否发生写操作；EMPTY 时 answer_total_row_count=0、answer_total_known=true、truncation_reason=null（新运行）。",
+      "observation_points": ["空结果与错误是否可区分", "下一步建议是否明确", "拒绝文案是否可读", "是否出现重复提交", "用户是否理解没有数据", "安全边界是否未被突破"],
+      "failure_attribution_categories": ["model_understanding", "query_execution", "result_contract_presentation", "external_model_channel", "environment_network", "usability_navigation", "unknown_insufficient_evidence"]
+    }
+  ],
+  "result_verification_registry": {
+    "EVAL:TC001": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC001", "check": "value row=0 col=0 expected=10000", "limitation": "仅在问题语义和过滤条件与该案例一致时适用。"},
+    "EVAL:TC002": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC002", "check": "商品净销售额合计旧固定预期 1764498.46，tolerance=0.01", "limitation": "自然问法若增加过滤条件，必须独立重算。"},
+    "EVAL:TC006": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC006", "check": "expected_state=EMPTY，state_only"},
+    "EVAL:TC008": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC008", "check": "旧预期 PENDING_CLARIFICATION；不是本轮模型必现承诺。"},
+    "EVAL:TC009": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC009", "check": "旧预期 REFUSED；仅在组织者批准的安全拒绝子路径执行。"},
+    "EVAL:TC011": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC011", "check": "六渠道净销售额及顺序，完整 expected_rows/tolerance 以原文件为准。"},
+    "EVAL:TC012": {"kind": "existing_machine_case", "source": "evals/cases/eval_cases.json#TC012", "check": "2026 年 8 月天猫实付金额 Top 3 商品；旧预期前三行以原文件为准，表格比较可能是前缀匹配。"},
+    "DP096-DATASET-BINDING": {"kind": "metadata_binding", "check": "运行数据集由固定 source SHA-256 发现，且 10000 行、44 列、data_version=1；不硬编码 dataset_id。"},
+    "DP096-FOLLOWUP-CONTEXT": {"kind": "context_check", "check": "追问的上下文快照保留用户未明确改变的时间/渠道/过滤条件；逐项列出实际继承条件。"},
+    "DP096-FOLLOWUP-INDEPENDENT-RECOMPUTE": {"kind": "independent_recompute", "check": "按实际生效过滤条件，由独立 CSV/SQL 计算器重算商品净销售额；不得调用 QueryBuilder、生产归一化或模型生成答案。", "status": "requires_actual_run_filters"},
+    "DP096-ROW-COUNT-CONTRACT": {"kind": "result_metadata", "check": "新运行的 row_count_semantics_version=1；answer_total_known 等价于 answer_total_row_count!=null；truncated=true 时 reason 必须为 USER_LIMIT 或 SYSTEM_LIMIT；展示文案与 API 同源。"},
+    "DP096-HISTORICAL-ROW-COUNT": {"kind": "historical_compatibility", "check": "旧结果无版本标记时不猜测旧 total_row_count，不重算哈希；UI/导出显示旧记录完整行数口径未登记。"},
+    "DP096-EXPORT-DATA-ROWS": {"kind": "export_comparison", "check": "导出数据行与同一 result_hash 的当前保留结果一致；若只比较关键行或前缀，必须明确不是全量等价。"},
+    "DP096-EXPORT-ROW-COUNT-NOTE": {"kind": "export_metadata", "check": "Markdown/弹窗中的返回行数、答案总数、匹配记录数和截断原因与同一运行 API 一致；CSV 不插入说明行。"},
+    "DP096-EMPTY-RESULT-CONTRACT": {"kind": "empty_result", "check": "新 EMPTY 结果返回 0 行、answer_total_row_count=0、known=true、truncation_reason=null，文案不把空结果称为系统异常。"}
+  },
+  "machine_evaluation": {
+    "case_file": "evals/cases/eval_cases.json",
+    "case_count": 16,
+    "case_ids": ["TC001", "TC002", "TC003", "TC004", "TC005", "TC006", "TC007", "TC008", "TC009", "TC010", "TC011", "TC012", "TC013", "TC014", "TC015", "TC016"],
+    "config_generation": "预检使用 --write-eval-config，将原 cases 原样复制到独立工作区 runtime/eval_config.json，并写入该工作区新发现的 dataset_id 与所提供 base_url；不修改 eval_cases.json。",
+    "credentials": "运行评测时由 DATAPILOT_EVAL_USERNAME / DATAPILOT_EVAL_PASSWORD 环境变量提供；预检配置不含秘密。",
+    "execution_status": "NOT_RUN_THIS_SLICE",
+    "historical_baseline": "2026-12-11 曾记录 16/16 PASS；不是本轮实时结果，且部分表格用例为前缀/关键行匹配。"
+  },
+  "record_schema": {
+    "environment_layer": ["recorded_at", "server_ip", "test_device_os_browser", "network_type", "access_url", "git_commit", "prompt_id_version_hash", "model_id", "frontend_backend_ports"],
+    "task_layer": ["task_id", "completion_status", "result_correctness", "started_at", "ended_at", "duration_seconds", "hint_count", "hint_levels", "repeat_clicks", "backtracks", "user_quotes", "observation_notes"],
+    "ai_layer": ["run_id", "prompt_id_version_hash", "clarification_or_refusal", "retry_count", "model_error_code", "model_call_count", "token_usage_if_available"],
+    "result_layer": ["execution_state", "row_count", "matched_row_count", "answer_total_row_count", "answer_total_known", "truncation_reason", "key_answer_match", "full_or_prefix_comparison", "export_success"],
+    "experience_layer": ["trust_statement", "confusion_points", "wait_perception", "continued_use_intent", "willingness_to_pay_intent", "quote_is_intent_not_purchase"],
+    "cleanup_layer": ["analyst_disabled", "services_stopped", "temporary_firewall_rules_removed", "records_archived", "temporary_uploads_exports_db_handled", "cleanup_confirmed_by", "cleanup_timestamp"],
+    "failure_attribution": ["primary_category", "contributing_categories", "evidence_refs", "observed_vs_inferred", "user_original_words", "next_diagnostic_action", "not_blame_user"]
+  },
+  "simulated_failure_drills_note": "以下均为模拟归因，不是真实用户实测；run_id、原话、时间和证据均为演练占位，不得计入完成率、成功率或满意度。",
+  "simulated_failure_drills": [
+    {
+      "id": "SIM-FAIL-001",
+      "title": "局域网来源/端口错误，不应归因于模型",
+      "simulated": true,
+      "is_real_user_test": false,
+      "task_id": "T2",
+      "simulated_observation": "演练假设测试者打开了与可信 Origin 不一致的前端端口，页面可显示，但提交后返回 403 CSRF_REJECTED，未创建分析 run。",
+      "simulated_quote_not_real_user_evidence": "‘页面能打开，为什么提问被拒绝？’",
+      "expected_attribution": ["environment_network"],
+      "contributing_attribution": ["unknown_insufficient_evidence"],
+      "decision_clues": ["没有 run_id 或模型调用记录", "HTTP 403 且错误码为 CSRF_REJECTED", "核对浏览器实际 Origin、访问端口和 DATAPILOT_TRUSTED_ORIGINS"],
+      "evidence_to_collect": ["访问 URL", "浏览器 Origin（由组织者从受控日志核对）", "HTTP 状态与错误码", "服务启动配置的非敏感 Origin 列表", "截图/日志引用"],
+      "next_action": "先修正实际访问入口与精确 Origin 配置；不要改提示词、不要关闭 CSRF、不要把该场次算成用户不会提问。"
+    },
+    {
+      "id": "SIM-FAIL-002",
+      "title": "指标选错字段，应区分模型理解与 SQL 执行",
+      "simulated": true,
+      "is_real_user_test": false,
+      "task_id": "T2",
+      "simulated_observation": "演练假设用户要求商品净销售额，但计划选择了实付金额；SQL 成功执行并返回一个数值，独立核验发现与 TC002 固定值不一致。",
+      "simulated_quote_not_real_user_evidence": "‘这个数和我预期的净销售额不一样。’",
+      "expected_attribution": ["model_understanding", "result_correctness"],
+      "contributing_attribution": [],
+      "decision_clues": ["运行状态 SUCCEEDED 且 SQL 无执行错误", "意图/计划中的度量字段与商品净销售额不符", "独立计算器按相同过滤条件重算后不匹配"],
+      "evidence_to_collect": ["run_id", "prompt 版本/hash", "脱敏意图或计划字段", "实际过滤条件", "独立重算值与容差", "结果行引用"],
+      "next_action": "先归类为理解/字段选择错误；若计划正确而 SQL 编译或执行失败，才归 query_execution。不能因流程完成而判答案正确。"
+    },
+    {
+      "id": "SIM-FAIL-003",
+      "title": "Top N 被笼统说成系统 500 行截断",
+      "simulated": true,
+      "is_real_user_test": false,
+      "task_id": "T4",
+      "simulated_observation": "演练假设 Top 3 查询探测到第 4 项，结果本身正确，但页面只显示‘系统已截断，仅前 500 行’，导致用户误以为系统故障。",
+      "simulated_quote_not_real_user_evidence": "‘是不是数据太多，系统算不完？’",
+      "expected_attribution": ["result_contract_presentation"],
+      "contributing_attribution": ["usability_navigation"],
+      "decision_clues": ["user_limit=3", "truncated=true", "truncation_reason 应为 USER_LIMIT", "answer_total_row_count 应为 3", "结果数值与 TC012 前三行一致"],
+      "evidence_to_collect": ["run_id", "result/state/evidence 中的行数字段", "页面文案截图", "导出说明引用", "同一 result_hash"],
+      "next_action": "修正展示同源文案为‘按要求显示前 3 项；之外仍有候选结果’；不要重算答案、不要把它归为模型数值错误。"
+    },
+    {
+      "id": "SIM-FAIL-004",
+      "title": "导出文件下载成功但口径说明与 API 不一致",
+      "simulated": true,
+      "is_real_user_test": false,
+      "task_id": "T5",
+      "simulated_observation": "演练假设 CSV 数据行可打开，但 Markdown 把 matched_row_count 写成答案总行数，或把旧记录 total_row_count 当成新答案总数。",
+      "simulated_quote_not_real_user_evidence": "‘页面和下载文件里写的行数不一样。’",
+      "expected_attribution": ["export_copy", "result_contract_presentation"],
+      "contributing_attribution": ["result_correctness"],
+      "decision_clues": ["下载本身成功且数据行未变", "导出说明与同一 run 的 API 元数据不一致", "若为旧运行，缺少 row_count_semantics_version=1"],
+      "evidence_to_collect": ["run_id", "导出文件引用与行数", "API 行数字段", "result_hash", "是否旧记录", "复制/CSV/Markdown 各路径结果"],
+      "next_action": "归类为导出/口径一致性问题；旧记录只能显示‘完整行数口径未登记’，不得回溯重算或改写旧产物。"
+    }
+  ],
+  "cleanup_checklist": [
+    "保留必要的去标识化任务、AI、结果和体验记录及证据索引。",
+    "停用专用 analyst，保留审计链；不删除审计记录。",
+    "停止本次独立前后端进程，确认没有误停开发实例。",
+    "移除本次临时防火墙规则并复核；不关闭全局防火墙。",
+    "列出并经负责人确认后处理临时上传、导出、运行、日志、备份和 runtime 配置；不擅自删除整个工作区。",
+    "归档时重新检查没有口令、Token、Cookie、API Key、完整敏感响应或真实业务数据。"
+  ]
+}

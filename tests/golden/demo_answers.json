@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-05T11:19:43Z",
+  "source_file": "07_电商销售数据汇总_60000条.csv",
+  "row_count": 60000,
+  "answers": [
+    {
+      "id": "Q1",
+      "question": "实付金额总和",
+      "type": "SUM",
+      "sql": "SELECT SUM(\"实付金额(元)\") AS total FROM summary",
+      "result": [
+        {
+          "total": 11434011.89
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:42Z",
+      "elapsed_ms": 11.4
+    },
+    {
+      "id": "Q2",
+      "question": "各业务大类的实付金额分布",
+      "type": "GROUP_BY_SUM",
+      "sql": "SELECT \"业务大类\", SUM(\"实付金额(元)\") AS amount FROM summary GROUP BY \"业务大类\" ORDER BY amount DESC",
+      "result": [
+        {
+          "业务大类": "服装鞋帽",
+          "amount": 4470406.9
+        },
+        {
+          "业务大类": "数码家电",
+          "amount": 2110997.75
+        },
+        {
+          "业务大类": "家居日用",
+          "amount": 1847245.22
+        },
+        {
+          "业务大类": "运动户外",
+          "amount": 1165265.5
+        },
+        {
+          "业务大类": "美妆个护",
+          "amount": 1125881.63
+        },
+        {
+          "业务大类": "食品饮料",
+          "amount": 714214.89
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:42Z",
+      "elapsed_ms": 35.5
+    },
+    {
+      "id": "Q3",
+      "question": "订单状态为已完成的订单数量",
+      "type": "COUNT_FILTER",
+      "sql": "SELECT COUNT(*) AS cnt FROM summary WHERE \"订单状态\" = \"已完成\"",
+      "result": [
+        {
+          "cnt": 57441
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:42Z",
+      "elapsed_ms": 5.9
+    },
+    {
+      "id": "Q4",
+      "question": "各渠道的订单数量对比",
+      "type": "GROUP_BY_COUNT",
+      "sql": "SELECT \"渠道\", COUNT(*) AS cnt FROM summary GROUP BY \"渠道\" ORDER BY cnt DESC",
+      "result": [
+        {
+          "渠道": "淘宝",
+          "cnt": 12719
+        },
+        {
+          "渠道": "天猫",
+          "cnt": 11152
+        },
+        {
+          "渠道": "京东",
+          "cnt": 11139
+        },
+        {
+          "渠道": "抖音商城",
+          "cnt": 10198
+        },
+        {
+          "渠道": "拼多多",
+          "cnt": 8670
+        },
+        {
+          "渠道": "自营商城",
+          "cnt": 6122
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:42Z",
+      "elapsed_ms": 24.4
+    },
+    {
+      "id": "Q5",
+      "question": "商品毛利润率平均值",
+      "type": "AVG",
+      "sql": "SELECT AVG(\"商品毛利率\") AS avg_rate FROM summary",
+      "result": [
+        {
+          "avg_rate": 0.33258326666666665
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:42Z",
+      "elapsed_ms": 6.9
+    },
+    {
+      "id": "Q6",
+      "question": "发生过退货或换货的订单数量",
+      "type": "COUNT_FILTER",
+      "sql": "SELECT COUNT(DISTINCT \"订单编号\") AS cnt FROM summary WHERE \"是否退货\" = \"是\" OR \"是否换货\" = \"是\"",
+      "result": [
+        {
+          "cnt": 15400
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:43Z",
+      "elapsed_ms": 26.6
+    },
+    {
+      "id": "Q7",
+      "question": "各促销活动的实付金额对比",
+      "type": "GROUP_BY_SUM",
+      "sql": "SELECT \"促销活动\", SUM(\"实付金额(元)\") AS amount FROM summary GROUP BY \"促销活动\" ORDER BY amount DESC",
+      "result": [
+        {
+          "促销活动": "店铺优惠券",
+          "amount": 2754038.16
+        },
+        {
+          "促销活动": "无活动",
+          "amount": 2203580.9
+        },
+        {
+          "促销活动": "满减活动",
+          "amount": 2177285.44
+        },
+        {
+          "促销活动": "限时折扣",
+          "amount": 1629956.49
+        },
+        {
+          "促销活动": "限时秒杀",
+          "amount": 1317474.16
+        },
+        {
+          "促销活动": "平台优惠券",
+          "amount": 646993.11
+        },
+        {
+          "促销活动": "会员折扣",
+          "amount": 519206.59
+        },
+        {
+          "促销活动": "双11大促",
+          "amount": 110067.78
+        },
+        {
+          "促销活动": "双11返场",
+          "amount": 75409.26
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:43Z",
+      "elapsed_ms": 33.0
+    },
+    {
+      "id": "Q8",
+      "question": "各支付方式的实付金额对比",
+      "type": "GROUP_BY_SUM",
+      "sql": "SELECT \"支付方式\", SUM(\"实付金额(元)\") AS amount FROM summary GROUP BY \"支付方式\" ORDER BY amount DESC",
+      "result": [
+        {
+          "支付方式": "微信支付",
+          "amount": 4794832.37
+        },
+        {
+          "支付方式": "支付宝",
+          "amount": 4218049.99
+        },
+        {
+          "支付方式": "银行卡",
+          "amount": 1383588.19
+        },
+        {
+          "支付方式": "平台钱包",
+          "amount": 1037541.34
+        },
+        {
+          "支付方式": "未支付",
+          "amount": 0.0
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:43Z",
+      "elapsed_ms": 29.2
+    },
+    {
+      "id": "Q9",
+      "question": "各数据场景的订单数量",
+      "type": "GROUP_BY_COUNT",
+      "sql": "SELECT \"数据场景\", COUNT(*) AS cnt FROM summary GROUP BY \"数据场景\" ORDER BY cnt DESC",
+      "result": [
+        {
+          "数据场景": "退换货及售后",
+          "cnt": 10000
+        },
+        {
+          "数据场景": "运费险及保障服务",
+          "cnt": 10000
+        },
+        {
+          "数据场景": "物流及包邮",
+          "cnt": 10000
+        },
+        {
+          "数据场景": "活动促销",
+          "cnt": 10000
+        },
+        {
+          "数据场景": "日常销售",
+          "cnt": 10000
+        },
+        {
+          "数据场景": "多渠道综合经营",
+          "cnt": 10000
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:43Z",
+      "elapsed_ms": 25.8
+    },
+    {
+      "id": "Q10",
+      "question": "商品品牌销售额 Top 10",
+      "type": "GROUP_BY_SUM_LIMIT",
+      "sql": "SELECT \"商品品牌\", SUM(\"实付金额(元)\") AS amount FROM summary GROUP BY \"商品品牌\" ORDER BY amount DESC LIMIT 10",
+      "result": [
+        {
+          "商品品牌": "步屿",
+          "amount": 2718707.0
+        },
+        {
+          "商品品牌": "织野",
+          "amount": 1751699.9
+        },
+        {
+          "商品品牌": "云序科技",
+          "amount": 1348638.4
+        },
+        {
+          "商品品牌": "眠屿",
+          "amount": 1206323.15
+        },
+        {
+          "商品品牌": "行野",
+          "amount": 975706.45
+        },
+        {
+          "商品品牌": "澄雾",
+          "amount": 784388.95
+        },
+        {
+          "商品品牌": "星屿数码",
+          "amount": 762359.35
+        },
+        {
+          "商品品牌": "栖简",
+          "amount": 640922.07
+        },
+        {
+          "商品品牌": "禾日食集",
+          "amount": 468385.33
+        },
+        {
+          "商品品牌": "净栖",
+          "amount": 341492.68
+        }
+      ],
+      "computed_at": "2026-12-05T11:19:43Z",
+      "elapsed_ms": 27.2
+    }
+  ]
+}

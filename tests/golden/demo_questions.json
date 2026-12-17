@@ -1,0 +1,72 @@
+{
+  "schema_version": "dp-018-v1",
+  "generated_at": "2026-12-05T10:30:00Z",
+  "source_dataset": "07_电商销售数据汇总_60000条.csv",
+  "constraints": [
+    "仅覆盖单表可答场景（07_汇总表含全部 6 个场景的数据）",
+    "不涉及 JOIN",
+    "数据字典（08）不用于业务查询"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "这个月实付金额总和是多少？",
+      "expected_type": "single_number",
+      "coverage": "SUM 单字段聚合"
+    },
+    {
+      "id": "Q2",
+      "text": "各业务大类的实付金额分布是怎样的？",
+      "expected_type": "group_by_sum",
+      "coverage": "GROUP BY + SUM"
+    },
+    {
+      "id": "Q3",
+      "text": "订单状态为已完成的订单有多少？",
+      "expected_type": "single_number",
+      "coverage": "COUNT + FILTER"
+    },
+    {
+      "id": "Q4",
+      "text": "各渠道的订单数量对比？",
+      "expected_type": "group_by_count",
+      "coverage": "GROUP BY + COUNT"
+    },
+    {
+      "id": "Q5",
+      "text": "商品毛利润率平均是多少？",
+      "expected_type": "single_number",
+      "coverage": "AVG"
+    },
+    {
+      "id": "Q6",
+      "text": "发生过退货或换货的订单有多少笔？",
+      "expected_type": "single_number",
+      "coverage": "COUNT DISTINCT + OR FILTER"
+    },
+    {
+      "id": "Q7",
+      "text": "各促销活动带来的实付金额总和？",
+      "expected_type": "group_by_sum",
+      "coverage": "GROUP BY + SUM"
+    },
+    {
+      "id": "Q8",
+      "text": "各支付方式的实付金额对比？",
+      "expected_type": "group_by_sum",
+      "coverage": "GROUP BY + SUM"
+    },
+    {
+      "id": "Q9",
+      "text": "数据场景各有多少订单？",
+      "expected_type": "group_by_count",
+      "coverage": "GROUP BY + COUNT"
+    },
+    {
+      "id": "Q10",
+      "text": "商品品牌销售额 Top 10？",
+      "expected_type": "group_by_sum_top10",
+      "coverage": "GROUP BY + SUM + ORDER BY + LIMIT"
+    }
+  ]
+}

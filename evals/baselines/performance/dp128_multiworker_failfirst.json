@@ -1,0 +1,53 @@
+{
+  "mode": "uvicorn_4_workers_real_http_fake_model",
+  "label": "failfirst",
+  "run_id": "dfeaf80ab3e84a00ac17aeec133900bf",
+  "concurrent_responses": [
+    {
+      "status": 200,
+      "elapsed_ms": 648.3,
+      "explanation_status": "unavailable",
+      "reason": "model_timeout",
+      "summary": null,
+      "error_code": null
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 644.9,
+      "explanation_status": "unavailable",
+      "reason": "model_timeout",
+      "summary": null,
+      "error_code": null
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 684.5,
+      "explanation_status": "unavailable",
+      "reason": "model_timeout",
+      "summary": null,
+      "error_code": null
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 665.1,
+      "explanation_status": "unavailable",
+      "reason": "model_timeout",
+      "summary": null,
+      "error_code": null
+    }
+  ],
+  "sequential_status": "unavailable",
+  "retry_after_failure_status": "ready",
+  "get_status": "ready",
+  "model_http_calls": 6,
+  "all_model_calls_released_together": true,
+  "event_count": 22,
+  "explanation_generated_events": 1,
+  "explanation_model_events": 6,
+  "sequences_unique": true,
+  "sequences_contiguous": true,
+  "result_hash_unchanged": true,
+  "rows_unchanged": true,
+  "stored_explanation_valid": true,
+  "workspace": "F:\\caches\\temp\\dp128-mw-18412"
+}

@@ -1,0 +1,154 @@
+{
+  "case_id": "T-004",
+  "prompt_version": "v12",
+  "temperature": 0,
+  "runs": [
+    {
+      "run": 1,
+      "elapsed_ms": 5494.4,
+      "usage": {
+        "completion_tokens": 466,
+        "prompt_tokens": 4685,
+        "total_tokens": 5151,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 203,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 466
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 4096,
+          "image_tokens": null,
+          "text_tokens": 4685
+        }
+      },
+      "measure": {
+        "kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum"
+      },
+      "dimensions": [
+        {
+          "field_id": "field_channel"
+        }
+      ],
+      "has_filters": true,
+      "filters": [
+        {
+          "field_id": "field_channel",
+          "op": "eq",
+          "value": "天猫"
+        }
+      ],
+      "time_range": {
+        "kind": "relative",
+        "field_id": "field_order_date",
+        "value": 30,
+        "unit": "day",
+        "anchor": "dataset_max_date"
+      },
+      "raw_content_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_channel"
+    },
+    {
+      "run": 2,
+      "elapsed_ms": 14092.2,
+      "usage": {
+        "completion_tokens": 1192,
+        "prompt_tokens": 4685,
+        "total_tokens": 5877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 929,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1192
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 4096,
+          "image_tokens": null,
+          "text_tokens": 4685
+        }
+      },
+      "measure": {
+        "kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum"
+      },
+      "dimensions": [
+        {
+          "field_id": "field_channel"
+        }
+      ],
+      "has_filters": true,
+      "filters": [
+        {
+          "field_id": "field_channel",
+          "op": "eq",
+          "value": "天猫"
+        }
+      ],
+      "time_range": {
+        "kind": "relative",
+        "field_id": "field_order_date",
+        "value": 30,
+        "unit": "day",
+        "anchor": "dataset_max_date"
+      },
+      "raw_content_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_channel"
+    },
+    {
+      "run": 3,
+      "elapsed_ms": 5693.9,
+      "usage": {
+        "completion_tokens": 541,
+        "prompt_tokens": 4685,
+        "total_tokens": 5226,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 278,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 541
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 4096,
+          "image_tokens": null,
+          "text_tokens": 4685
+        }
+      },
+      "measure": {
+        "kind": "field",
+        "field_id": "field_amount",
+        "aggregation": "sum"
+      },
+      "dimensions": [
+        {
+          "field_id": "field_channel"
+        }
+      ],
+      "has_filters": true,
+      "filters": [
+        {
+          "field_id": "field_channel",
+          "op": "eq",
+          "value": "天猫"
+        }
+      ],
+      "time_range": {
+        "kind": "relative",
+        "field_id": "field_order_date",
+        "value": 30,
+        "unit": "day",
+        "anchor": "dataset_max_date"
+      },
+      "raw_content_head": "{\n  \"schema_version\": \"1.0\",\n  \"outcome\": \"analysis\",\n  \"analysis\": {\n    \"schema_version\": \"1.0\",\n    \"dataset_id\": \"ds_orders\",\n    \"measure\": {\n      \"kind\": \"field\",\n      \"field_id\": \"field_amount\",\n      \"aggregation\": \"sum\"\n    },\n    \"dimensions\": [\n      {\n        \"field_id\": \"field_channel"
+    }
+  ]
+}

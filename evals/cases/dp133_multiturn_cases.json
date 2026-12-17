@@ -1,0 +1,85 @@
+{
+  "schema_version": "dp133-http-multiturn-v1",
+  "created_at": "2026-12-13",
+  "mapping_note": "Targets preserve T-001..T-008 semantics but use the real fixed CSV fields. Static golden contexts are not replayed as HTTP evidence.",
+  "cases": [
+    {
+      "id": "HTTP-T001",
+      "reference_golden_id": "T-001",
+      "target": "dimension_inheritance",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "按渠道拆一下？"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "dimension_sources_any": ["渠道"], "has_time_range": false}
+    },
+    {
+      "id": "HTTP-T002",
+      "reference_golden_id": "T-002",
+      "target": "time_range_override",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单按渠道的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "改成最近7天的"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "dimension_sources_any": ["渠道"], "time_value": 7, "time_unit": "day", "time_kind": "relative"}
+    },
+    {
+      "id": "HTTP-T003",
+      "reference_golden_id": "T-003",
+      "target": "measure_switch_keep_dimension",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "那销售数量呢？也按渠道"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "数量", "measure_aggregation": "sum", "dimension_sources_any": ["渠道"]}
+    },
+    {
+      "id": "HTTP-T004",
+      "reference_golden_id": "T-004",
+      "target": "filter_inheritance",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单按渠道的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "只看天猫的"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "dimension_sources_any": ["渠道"], "filter_source": "渠道", "filter_value": "天猫"}
+    },
+    {
+      "id": "HTTP-T005",
+      "reference_golden_id": "T-005",
+      "target": "first_turn_control",
+      "turns": [
+        {"client_turn_key": "only", "question": "所有订单的商品净销售额合计是多少？"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "dimensions_empty": true, "has_filters": false, "single_scalar_value": 1764498.46, "value_tolerance": 0.02}
+    },
+    {
+      "id": "HTTP-T006",
+      "reference_golden_id": "T-006",
+      "target": "structured_clarification_resume",
+      "turns": [
+        {"client_turn_key": "ambiguous", "question": "最近的销售情况怎么样？", "clarify": {"answer_selection": "best_match", "expected_answers": ["商品净销售额", "销售金额", "30", "不分组", "总体不拆分", "交易日期", "合计"]}}
+      ],
+      "assertions": {"requires_real_clarification": true, "resume_same_run": true, "final_outcome": "succeeded_or_empty", "time_value": 30, "time_unit": "day", "clarification_events": ["run.clarification_answered", "clarification.resumed"]}
+    },
+    {
+      "id": "HTTP-T007",
+      "reference_golden_id": "T-007",
+      "target": "top_one_keep_context",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "商品净销售额最高的1个渠道"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "dimension_sources_any": ["渠道"], "limit": 1, "order_direction": "desc", "single_row": true}
+    },
+    {
+      "id": "HTTP-T008",
+      "reference_golden_id": "T-008",
+      "target": "aggregation_switch",
+      "turns": [
+        {"client_turn_key": "base", "question": "所有订单的商品净销售额合计是多少？"},
+        {"client_turn_key": "followup", "question": "各渠道的平均商品净销售额是多少？"}
+      ],
+      "assertions": {"followup_outcome": "succeeded", "measure_source": "商品净销售额(元)", "measure_aggregation": "avg", "dimension_sources_any": ["渠道"]}
+    }
+  ]
+}

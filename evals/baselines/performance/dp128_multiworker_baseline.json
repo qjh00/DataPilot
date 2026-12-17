@@ -1,0 +1,36 @@
+{
+  "mode": "uvicorn_2_workers_real_http_fake_model",
+  "label": "baseline",
+  "run_id": "89a78151f0ec44878ffd6b7cdb223fb6",
+  "concurrent_responses": [
+    {
+      "status": 200,
+      "elapsed_ms": 367.1,
+      "explanation_status": "ready",
+      "reason": null,
+      "summary": "销售金额合计为 1730",
+      "error_code": null
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 356.9,
+      "explanation_status": "ready",
+      "reason": null,
+      "summary": "销售金额合计为 1730",
+      "error_code": null
+    }
+  ],
+  "sequential_status": "ready",
+  "get_status": "ready",
+  "model_http_calls": 2,
+  "all_model_calls_released_together": true,
+  "event_count": 14,
+  "explanation_generated_events": 2,
+  "explanation_model_events": 3,
+  "sequences_unique": true,
+  "sequences_contiguous": true,
+  "result_hash_unchanged": true,
+  "rows_unchanged": true,
+  "stored_explanation_valid": true,
+  "workspace": "F:\\caches\\temp\\dp128-mw-348"
+}

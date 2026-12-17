@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-11T14:23:35Z",
+  "dataset_id": "a5760e6eafca4791972923a136fe1a4e",
+  "questions": [
+    "所有订单的商品净销售额合计是多少？",
+    "订单一共有多少条？"
+  ],
+  "model": "qwen3.8-flash",
+  "prompt_version": "v14",
+  "mode": "realtime; interleaved default/fast; no SQL/explanation/chart",
+  "summary": {
+    "default": {
+      "n": 4,
+      "median_ms": 6643.9,
+      "mean_ms": 6581.8,
+      "min_ms": 4136.3,
+      "max_ms": 8903.0,
+      "errors": 0,
+      "token_total": 31413,
+      "completion_tokens_total": 2217
+    },
+    "fast": {
+      "n": 4,
+      "median_ms": 2018.5,
+      "mean_ms": 1967.6,
+      "min_ms": 1796.0,
+      "max_ms": 2037.4,
+      "errors": 0,
+      "token_total": 29798,
+      "completion_tokens_total": 746
+    }
+  },
+  "comparisons": [
+    {
+      "question_index": 0,
+      "default_hash_variants": 1,
+      "fast_n": 2,
+      "fast_error_n": 0,
+      "fast_hash_matches_default": true
+    },
+    {
+      "question_index": 1,
+      "default_hash_variants": 1,
+      "fast_n": 2,
+      "fast_error_n": 0,
+      "fast_hash_matches_default": true
+    }
+  ],
+  "records": [
+    {
+      "iteration": 1,
+      "question_index": 0,
+      "mode": "default",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 7775.0,
+      "outcome": "analysis",
+      "intent_hash": "6897ee56919594552e354bb5caaad76115e248c6c789951f0ea5333681cc3d6d",
+      "prompt_tokens": 7300,
+      "completion_tokens": 662,
+      "total_tokens": 7962,
+      "cached_tokens": 0,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 1,
+      "question_index": 0,
+      "mode": "fast",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 2037.4,
+      "outcome": "analysis",
+      "intent_hash": "6897ee56919594552e354bb5caaad76115e248c6c789951f0ea5333681cc3d6d",
+      "prompt_tokens": 7264,
+      "completion_tokens": 188,
+      "total_tokens": 7452,
+      "cached_tokens": 0,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 1,
+      "question_index": 1,
+      "mode": "default",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 5512.8,
+      "outcome": "analysis",
+      "intent_hash": "dd6bb131b454c1bc29d0e112b40d4d0b68e98e6a75bac1172dcedcfb5fb0f86a",
+      "prompt_tokens": 7298,
+      "completion_tokens": 508,
+      "total_tokens": 7806,
+      "cached_tokens": 2048,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 1,
+      "question_index": 1,
+      "mode": "fast",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 2007.3,
+      "outcome": "analysis",
+      "intent_hash": "dd6bb131b454c1bc29d0e112b40d4d0b68e98e6a75bac1172dcedcfb5fb0f86a",
+      "prompt_tokens": 7262,
+      "completion_tokens": 185,
+      "total_tokens": 7447,
+      "cached_tokens": 2048,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 2,
+      "question_index": 0,
+      "mode": "fast",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 2029.7,
+      "outcome": "analysis",
+      "intent_hash": "6897ee56919594552e354bb5caaad76115e248c6c789951f0ea5333681cc3d6d",
+      "prompt_tokens": 7264,
+      "completion_tokens": 188,
+      "total_tokens": 7452,
+      "cached_tokens": 7168,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 2,
+      "question_index": 0,
+      "mode": "default",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 8903.0,
+      "outcome": "analysis",
+      "intent_hash": "6897ee56919594552e354bb5caaad76115e248c6c789951f0ea5333681cc3d6d",
+      "prompt_tokens": 7300,
+      "completion_tokens": 687,
+      "total_tokens": 7987,
+      "cached_tokens": 7168,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 2,
+      "question_index": 1,
+      "mode": "fast",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 1796.0,
+      "outcome": "analysis",
+      "intent_hash": "dd6bb131b454c1bc29d0e112b40d4d0b68e98e6a75bac1172dcedcfb5fb0f86a",
+      "prompt_tokens": 7262,
+      "completion_tokens": 185,
+      "total_tokens": 7447,
+      "cached_tokens": 7168,
+      "prompt_version": "v14",
+      "error_code": null
+    },
+    {
+      "iteration": 2,
+      "question_index": 1,
+      "mode": "default",
+      "reason_code": "SINGLE_AGGREGATE_NO_CONTEXT",
+      "elapsed_ms": 4136.3,
+      "outcome": "analysis",
+      "intent_hash": "dd6bb131b454c1bc29d0e112b40d4d0b68e98e6a75bac1172dcedcfb5fb0f86a",
+      "prompt_tokens": 7298,
+      "completion_tokens": 360,
+      "total_tokens": 7658,
+      "cached_tokens": 7168,
+      "prompt_version": "v14",
+      "error_code": null
+    }
+  ],
+  "note": "小样本仅用于收益与结构一致性筛查；哈希一致不等于全部业务质量证明。"
+}
